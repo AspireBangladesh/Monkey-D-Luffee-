@@ -1300,6 +1300,14 @@ nav b.lg img{height:40px;width:auto;display:block}
 .x-hub-f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .x-hub-f .x-small{margin:0 auto 0 0}
 @media (max-width:640px){.x-hub{padding:16px}.x-ev{grid-template-columns:52px 1fr;gap:12px}.x-dt{width:52px;height:52px}.x-st{grid-column:2;justify-self:start}}
+/* ===== training catalogue ===== */
+.x-cat-h{margin:20px 0 4px;font-size:1rem} .x-cat-h span{margin-left:8px;font-size:.82rem;font-weight:500;color:var(--mute)}
+.x-cat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.x-cat li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.x-cat-n{font-size:.95rem;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.6}
+.x-cat b{font-size:.98rem} .x-cat p{margin:3px 0 0;font-size:.88rem;color:var(--mute);line-height:1.5}
+#catalogue{scroll-margin-top:76px}
+@media (max-width:760px){.x-cat{grid-template-columns:1fr}}
 .x-pt{display:block;font-size:.78rem;color:var(--acc);margin-bottom:6px;font-weight:600} #youth+#programs{padding-top:0}
 .pgc .x-pt{padding-right:52px;min-height:2.4em}
 /* ===== typography and usability pass ===== */
@@ -2300,7 +2308,14 @@ function draw(){h.querySelectorAll('ol.x-evs').forEach(function(ol){ol.hidden=ol
 var m=document.createElement('button');m.className='x-more';h.querySelector('.x-hub-f').before(m);m.onclick=function(){more=true;draw();};
 h.querySelectorAll('[data-v]').forEach(function(b){if(b.tagName==='BUTTON')b.onclick=function(){v=b.dataset.v;more=false;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});draw();}});
 h.querySelectorAll('.x-seg-s button').forEach(function(b){b.onclick=function(){k=b.dataset.k;more=false;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});draw();}});
-draw();})();</script></div></section><section id="homehub" class="x-light"><div class="w">
+draw();})();</script><div class="x-hub" id="catalogue">
+ <div class="x-hub-h"><div><h3>Training catalogue</h3><p class="x-small" style="margin:4px 0 0">15 trainings by Aspire Bangladesh for university students.</p></div></div>
+ <h4 class="x-cat-h">Session trainings <span>2 to 4 hours</span></h4>
+ <ol class="x-cat" start="1"><li><span class="x-cat-n">01</span><div><b>Scholarship-Ready Europass CV</b><p>Read a scholarship call, turn your experience into clear evidence and build a strong Europass CV.</p></div></li><li><span class="x-cat-n">02</span><div><b>Research Fundamentals</b><p>Find a research gap, ask a good question, read papers critically and write a one-page concept note.</p></div></li><li><span class="x-cat-n">03</span><div><b>Crisis &amp; Emergency Volunteer</b><p>Preparedness, safety and teamwork for volunteers before, during and after a disaster.</p></div></li><li><span class="x-cat-n">04</span><div><b>Advanced Data Analysis</b><p>Choose the right statistical model, check it honestly and report results that others can repeat.</p></div></li><li><span class="x-cat-n">05</span><div><b>Project Design &amp; Proposal Writing</b><p>Go from a real problem to a logframe, a budget and a proposal that funders can trust.</p></div></li><li><span class="x-cat-n">06</span><div><b>Leadership &amp; Campus Unit Management</b><p>Lead a team, run a campus unit, solve conflicts and deliver what you planned.</p></div></li><li><span class="x-cat-n">07</span><div><b>Motivation Letter &amp; Interview</b><p>Find your story, write an honest letter and practise a scholarship or job interview.</p></div></li><li><span class="x-cat-n">08</span><div><b>AI Tools for Study &amp; Research</b><p>Use AI well: better prompts, checked answers, safe data and your own voice.</p></div></li><li><span class="x-cat-n">09</span><div><b>Agri Innovation &amp; Food Safety</b><p>Cut food loss, make safe products and test a small agri-business idea.</p></div></li></ol>
+ <h4 class="x-cat-h">Full-day trainings <span>1 day</span></h4>
+ <ol class="x-cat" start="10"><li><span class="x-cat-n">10</span><div><b>Business Data Analytics</b><p>Excel, SQL and Power BI with one sales case. Build a dashboard and a one-page report for a manager.</p></div></li><li><span class="x-cat-n">11</span><div><b>Food Industry Quality &amp; Safety</b><p>GMP, HACCP and ISO 22000 in a practice factory. Draft a HACCP plan and an inspection report.</p></div></li><li><span class="x-cat-n">12</span><div><b>Sustainability &amp; ESG Reporting</b><p>Calculate a carbon footprint, set a target and write an honest two-page ESG report.</p></div></li><li><span class="x-cat-n">13</span><div><b>Research Proposal &amp; Academic Writing</b><p>Turn an idea into a clear two-page research proposal, reviewed by two readers.</p></div></li><li><span class="x-cat-n">14</span><div><b>Digital Skills Portfolio</b><p>Check your digital skills, close a gap and show real proof on one portfolio page.</p></div></li><li><span class="x-cat-n">15</span><div><b>Data Protection &amp; Privacy</b><p>Map personal data, ask for fair consent and practise the first 72 hours of a data leak.</p></div></li></ol>
+</div>
+</div></section><section id="homehub" class="x-light"><div class="w">
  <div class="x-hh">
   <article class="x-hl-card" id="hLive" data-level="0">
    <div class="x-hl-top"><span class="x-hl-badge"><i></i><b id="hLvl">Monitoring</b></span><span class="x-small" id="hUpd">Live · Bangladesh</span></div>
