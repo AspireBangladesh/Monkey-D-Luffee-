@@ -2280,7 +2280,7 @@ section.x-first{padding-top:26px!important}section{padding-top:38px;padding-bott
 @media (max-width:760px){
 html{font-size:16px!important}
 body{font-size:15px;line-height:1.55}
-html body .hero h1#h1{font-size:31.85px!important;line-height:1.18!important}body #top .l{font-size:15.7px!important}body #top .x-sc{zoom:.875}body #top .row .btn{flex:1 1 100%!important;font-size:14px!important;width:100%!important}
+html body .hero h1#h1{display:block;width:100%;max-width:none!important;font-size:clamp(29px,9.4vw,42px)!important;line-height:1.16!important;letter-spacing:-.035em!important;text-wrap:balance;padding:0 .06em .16em 0!important;margin:18px 0 12px!important}html body .hero h1#h1 *{display:inline!important;transform:none!important;filter:none!important;animation:none!important}body #top .badge{font-size:clamp(11px,3.2vw,12.5px)!important;white-space:nowrap;gap:12px!important}body #top .l{font-size:15.7px!important}body #top .x-sc{zoom:.875}body #top .row .btn{flex:1 1 100%!important;font-size:14px!important;width:100%!important}
 /* page title 27, section 18, item 16, text 15, small 13 */
 body section .sh:not(.mf-sec) h2{font-size:27px!important;line-height:1.2!important;margin:0 0 10px!important}
 body #impact h2,body #event .x-pb-body h2,body #homehub h2,body #gallery h2{font-size:21px!important;line-height:1.28!important}
@@ -3188,7 +3188,7 @@ document.querySelectorAll('.dash,#prog,.ob,.pg').forEach(e=>io.observe(e));
 
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let li=0;
 function letters(el){[...el.childNodes].forEach(n=>{if(n.nodeType==3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const nb=document.createElement('span');nb.className='nb';[...w].forEach(c=>{const x=document.createElement('span');x.className='ch';x.style.setProperty('--i',li++);x.textContent=c;nb.append(x)});f.append(nb)});n.replaceWith(f)}else if(n.nodeType==1)letters(n)})}
-if(!RM){letters($('#wm'));letters($('#h1'))}
+if(!RM){letters($('#wm'));if(!matchMedia('(max-width:760px)').matches)letters($('#h1'))}
 const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io2.unobserve(x.target)}}),{threshold:.2});
 let hi=0;document.querySelectorAll('section h2,.sh h3').forEach(h=>{if(RM)return;hi=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(x=>`<span class="hw"><span style="--i:${hi++}">${x}</span></span>`).join(' ');io2.observe(h)});
 (function(){
