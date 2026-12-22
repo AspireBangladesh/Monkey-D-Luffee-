@@ -2447,6 +2447,12 @@ body #fronts .x-toc{padding:18px!important;border-radius:20px!important}body #fr
 </style>
 <style>
 html body .hero .herosh::before{display:none!important}
+/* Kibou button: a wide label, easy to tap */
+html body #ai-fab #ai-tip{display:none!important}
+html body #ai-fab .ai-btn{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:104px;height:48px!important;padding:0 18px;border:1.5px solid rgba(45,212,191,.75)!important;border-radius:15px 15px 5px 15px!important;background:#06110d!important;box-shadow:0 6px 20px rgba(0,0,0,.38),0 0 16px rgba(45,212,191,.28)!important}
+html body #ai-fab .ai-btn::after{display:none!important}html body #ai-fab .ai-btn:hover{transform:translateY(-2px)}html body #ai-fab .ai-btn:active{transform:scale(.97)}html body #ai-fab .ai-btn:focus-visible{outline:3px solid #f5b33c;outline-offset:3px}
+.k-lab{font:700 16px/1 var(--b);color:#fff;white-space:nowrap}.k-lab b{background:linear-gradient(90deg,#2dd4bf,#b4e170);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body #ai-fab .ai-btn[aria-expanded=true]{min-width:52px;padding:0 12px}html body #ai-fab .ai-btn .i-x{width:24px;height:24px}
 .op-due{display:none}
 @media (min-width:761px){#operations .op-c{position:relative;padding-top:20px}#operations .op-c .op-i{display:block;width:24px;height:24px;box-sizing:content-box;padding:11px;margin:0 0 8px;border-radius:14px;background:#e3f0e6;fill:none;stroke:#0f6b4b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#operations .op-c:first-child{background:linear-gradient(140deg,#17402f,#0b1d15)!important;border-color:transparent}#operations .op-c:first-child b{color:#fff}#operations .op-c:first-child span{color:#c5d3ca}#operations .op-c:first-child em{color:#b4e170}#operations .op-c:first-child .op-i{background:#b4e170;stroke:#0c2b1d}}
 @media (max-width:760px){
@@ -3957,7 +3963,7 @@ x.addEventListener("click",close);
 m.addEventListener("click",function(e){if(e.target===m)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close()});
 })();</script>
-<div id="ai-fab"><button type="button" class="ai-tip" id="ai-tip">Ask <b>Kibou AI</b></button><button type="button" class="ai-btn" id="ai-btn" aria-label="Open Kibou AI" aria-expanded="false" aria-controls="ai-panel"><span class="i-bot gx-sig" aria-hidden="true"><i class="sm"></i><i class="sm"></i><i class="sm"></i><span class="gl"><b></b></span></span><svg class="i-x" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24"/></svg></button></div>
+<div id="ai-fab"><button type="button" class="ai-tip" id="ai-tip">Ask <b>Kibou AI</b></button><button type="button" class="ai-btn" id="ai-btn" aria-label="Open Kibou AI" aria-expanded="false" aria-controls="ai-panel"><span class="i-bot k-lab" aria-hidden="true">Kibou <b>AI</b></span><svg class="i-x" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24"/></svg></button></div>
 <div id="ai-panel" role="dialog" aria-label="Kibou AI" aria-hidden="true"><div class="ai-h"><div class="ai-av"><span class="gx-sig" aria-hidden="true"><i class="sm"></i><i class="sm"></i><i class="sm"></i><span class="gl"><b></b></span></span></div><div class="ai-ht"><b>Kibou <em>AI</em></b><span>Aspire, your member work, or anything else</span></div><button type="button" class="ai-x" id="ai-x" aria-label="Close chat">&times;</button></div><div class="ai-log" id="ai-log" role="log" aria-live="polite"></div><div class="ai-chips" id="ai-chips"></div><form class="ai-f" id="ai-form" autocomplete="off"><input id="ai-in" type="text" maxlength="300" placeholder="Ask Kibou AI..." aria-label="Type your question"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button></form><div class="ai-note">Answers come from this website. General questions are looked up on Wikipedia, so please don't type private details.</div></div>
 <script>(function(){
 /* ===== Aspire Assistant =====
