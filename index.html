@@ -2790,8 +2790,8 @@ paint();renderOverview();
  <h3 class="op-t">How each activity moves</h3>
  <ol class="op-s"><li><b>Plan</b><span>Set the need, the target and the date in the Campus Action Plan. Get campus permission.</span></li><li><b>Deliver</b><span>Give each volunteer a task. Keep people safe and ask before taking photos.</span></li><li><b>Report</b><span>Send photos, attendance and feedback within 48 hours.</span></li><li><b>Review</b><span>Ask what worked, and use the lesson in the next plan.</span></li></ol>
  <div class="x-guide" id="guidelines"><div><h3 class="x-h3">Guidelines 2027</h3><p>Your role, reports, deadlines and conduct in one place. Free to download at any time.</p></div>
-  <ul class="x-dl"><li><span>Ambassadors</span><a href="/assets/guides/Aspire_Ambassador_Guideline_2027_English.pdf" download>English (PDF)</a><a href="/assets/guides/Aspire_Ambassador_Guideline_2027_Bangla.pdf" download lang="bn">বাংলা (PDF)</a></li>
-  <li><span>Interns</span><a href="/assets/guides/Aspire_Intern_Guideline_2027_English.pdf" download>English (PDF)</a><a href="/assets/guides/Aspire_Intern_Guideline_2027_Bangla.pdf" download lang="bn">বাংলা (PDF)</a></li></ul></div>
+  <ul class="x-dl"><li><span>Ambassadors</span><a href="/assets/guides/Aspire_Ambassador_Guideline_2027_English.pdf?v=2" download>English (PDF)</a><a href="/assets/guides/Aspire_Ambassador_Guideline_2027_Bangla.pdf?v=2" download lang="bn">বাংলা (PDF)</a></li>
+  <li><span>Interns</span><a href="/assets/guides/Aspire_Intern_Guideline_2027_English.pdf?v=2" download>English (PDF)</a><a href="/assets/guides/Aspire_Intern_Guideline_2027_Bangla.pdf?v=2" download lang="bn">বাংলা (PDF)</a></li></ul></div>
  <h3 class="op-t" id="op-details">All the details</h3>
  <div class="x-stats">
   <div><b>262</b><span>People in the network</span></div><div><b>66</b><span>Campuses</span></div><div><b>53</b><span>Campus Development Units</span></div>
@@ -4211,7 +4211,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
   };
   function opRole(k) {
     var d = OP[k], g = '/assets/guides/Aspire_' + d[2] + '_Guideline_2027_';
-    $('#opRole').innerHTML = '<p>' + esc(d[0]) + '</p><table><tbody>' + d[1].map(function (x) { return '<tr><th scope="row">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table><div class="op-btns"><button type="button" class="btn" data-op="' + (k === 'mem' || k === 'ya' ? 'forms' : 'portal') + '">' + (k === 'mem' || k === 'ya' ? 'Get the log form' : 'Submit a report') + '</button><a class="btn o" href="' + g + 'English.pdf" download>Guideline in English</a><a class="btn o" href="' + g + 'Bangla.pdf" download lang="bn">বাংলা গাইডলাইন</a></div>';
+    $('#opRole').innerHTML = '<p>' + esc(d[0]) + '</p><table><tbody>' + d[1].map(function (x) { return '<tr><th scope="row">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table><div class="op-btns"><button type="button" class="btn" data-op="' + (k === 'mem' || k === 'ya' ? 'forms' : 'portal') + '">' + (k === 'mem' || k === 'ya' ? 'Get the log form' : 'Submit a report') + '</button><a class="btn o" href="' + g + 'English.pdf?v=2" download>Guideline in English</a><a class="btn o" href="' + g + 'Bangla.pdf?v=2" download lang="bn">বাংলা গাইডলাইন</a></div>';
     $$('#opSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === k)); });
     var xr = $('#xRole'); if (xr) { xr.value = k === 'int' ? 'intern' : k === 'ya' ? 'youth' : 'campus'; xr.dispatchEvent(new Event('change')); }
   }
