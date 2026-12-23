@@ -3412,9 +3412,9 @@ paint();renderOverview();
    <div class="x-field"><label for="xrC" id="xrCl">Campus</label><input id="xrC" type="text" maxlength="100" list="xrL" autocomplete="off" placeholder="Start typing your university"><datalist id="xrL"></datalist></div>
    <div class="x-field"><label for="xrM">Month of this report</label><select id="xrM"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
    <div id="xrF" class="rf"></div>
-   <div class="x-field xw" id="xrKw"><label for="xrK">New skills learned this month</label><input id="xrK" type="text" maxlength="160" autocomplete="off" placeholder="For example, budget planning, public speaking"><small>Write None if there is nothing new this month.</small></div>
+   <div class="x-field xw" id="xrKw"><label for="xrK">New skills learned this month<span class="x-op" hidden> (optional)</span></label><input id="xrK" type="text" maxlength="160" autocomplete="off" placeholder="For example, budget planning, public speaking"><small>Write None if there is nothing new this month.</small></div>
    <div class="x-field xw" id="xrPw"><label for="xrP">Number of participants (optional)</label><input id="xrP" type="number" min="0" max="5000" inputmode="numeric"></div>
-   <div class="x-field xw"><label for="xrD">Programme or activity link (Google Drive)</label><input id="xrD" type="url" maxlength="400" autocomplete="off" inputmode="url" placeholder="https://drive.google.com/..."></div>
+   <div class="x-field xw"><label for="xrD">Programme or activity link (Google Drive)<span class="x-op" hidden> (optional)</span></label><input id="xrD" type="url" maxlength="400" autocomplete="off" inputmode="url" placeholder="https://drive.google.com/..."></div>
    <div class="x-field xw" id="xrHw"><label for="xrH">Any problem, or help you need? (optional)</label><textarea id="xrH" rows="3" maxlength="600"></textarea></div>
    <p class="x-rf-er" role="alert" hidden></p>
    <div class="x-act"><button type="submit" class="btn">Send my report</button></div>
@@ -4540,8 +4540,8 @@ function(){return["ক্যাম্পাস রিপোর্ট, ধাপ�
 ["Activity report, step by step:","1. On the day: keep the attendance list and take 3 to 5 photos, with consent.","2. Put them in one Google Drive folder and share the link (Anyone with the link, Viewer).","3. Open Submit a report, choose Activity report, and write the title, date, venue, how many came, what happened and what to improve.","4. Paste the link and press Send within 48 hours of the activity."],
 ["ইভেন্টের রিপোর্ট, ধাপে ধাপে:","১. ইভেন্টের দিন উপস্থিতির তালিকা রাখুন, অনুমতি নিয়ে ৩ থেকে ৫টি ছবি তুলুন।","২. সেগুলো Google Drive-এর এক ফোল্ডারে রাখুন, লিংক Share করুন (Anyone with the link, Viewer)।","৩. Submit a report খুলে Activity report বেছে নিন। নাম, তারিখ, স্থান, কতজন এলেন, কী হলো আর কী ঠিক করতে হবে লিখুন।","৪. ইভেন্টের ৪৮ ঘণ্টার মধ্যে লিংক বসিয়ে Send চাপুন।"],bR],
 [/(cluster|intern|ক্লাস্টার|ইন্টার্ন)\S*( team)? (report|রিপোর্ট)|(report|রিপোর্ট).{0,20}(as an intern|for interns?|intern er|ইন্টার্ন)/,
-function(){return["Cluster report, step by step:","1. Ask every campus for its status by the 3rd. Write “not received” for a missing one.","2. Open Submit a report, choose Intern, then Monthly cluster report. Choose your team and its campuses appear by themselves. The MER Lead gives the numbers from the tracker.","3. Add the link of your Google Drive folder and press Send. It goes to the National Executive Board.",dueT(7)]},
-function(){return["ক্লাস্টার রিপোর্ট, ধাপে ধাপে:","১. ৩ তারিখের মধ্যে সব ক্যাম্পাসের অবস্থা জেনে নিন। কেউ না জানালে “not received” লিখুন।","২. Submit a report খুলে Intern, তারপর Monthly cluster report বেছে নিন। টিম বাছলেই ক্যাম্পাসগুলো চলে আসবে। সংখ্যা দেবেন MER লিড।","৩. Google Drive ফোল্ডারের লিংক দিয়ে Send চাপুন। এটা যাবে ন্যাশনাল এক্সিকিউটিভ বোর্ডের কাছে।",dueT(7,1)]},bR],
+function(){return["Cluster report, step by step:","1. Ask every campus for its status by the 3rd. Write “not received” for a missing one.","2. Open Submit a report, choose Intern, then Monthly cluster report. Choose your team and its campuses appear by themselves. It asks only for numbers and Yes or No, and nothing in it is compulsory. The MER Lead gives the numbers from the tracker.","3. Add a Google Drive link if you have one and press Send. It goes to the National Executive Board.",dueT(7)]},
+function(){return["ক্লাস্টার রিপোর্ট, ধাপে ধাপে:","১. ৩ তারিখের মধ্যে সব ক্যাম্পাসের অবস্থা জেনে নিন। কেউ না জানালে “not received” লিখুন।","২. Submit a report খুলে Intern, তারপর Monthly cluster report বেছে নিন। টিম বাছলেই ক্যাম্পাসগুলো চলে আসবে। শুধু সংখ্যা আর Yes বা No, কোনোটিই বাধ্যতামূলক নয়। সংখ্যা দেবেন MER লিড।","৩. Google Drive লিংক থাকলে দিয়ে Send চাপুন। এটা যাবে ন্যাশনাল এক্সিকিউটিভ বোর্ডের কাছে।",dueT(7,1)]},bR],
 [/dashboard|ড্যাশবোর্ড/,function(){return["The dashboard is made by the MER Lead from the cluster tracker: active campuses and members, activities and participants, the share of reports on time, and survey results. It goes to the Cluster Lead and the National Executive Board.",dueT(10)]},function(){return["ড্যাশবোর্ড বানান MER লিড, ট্র্যাকার থেকে: সক্রিয় ক্যাম্পাস ও সদস্য, কার্যক্রম, অংশগ্রহণকারী, কত রিপোর্ট সময়মতো এসেছে। যাবে ক্লাস্টার লিড ও বোর্ডের কাছে।",dueT(10,1)]},bR],
 [/(how many days|days left|koto din|কত দিন|কয় দিন|next|porer|পরের|এরপর).{0,24}(report|রিপোর্ট|deadline|due|submit)|(report|রিপোর্ট|deadline).{0,20}(days left|koto din|কত দিন|baki|বাকি|next)/,function(){return["Campus reports and logs. "+dueT(3),"Cluster reports. "+dueT(7),"An activity report is always due within 48 hours."]},function(){return["ক্যাম্পাস রিপোর্ট ও লগ। "+dueT(3,1),"ক্লাস্টার রিপোর্ট। "+dueT(7,1),"ইভেন্টের রিপোর্ট সবসময় ৪৮ ঘণ্টার মধ্যে।"]},function(){return[A.tab("Submit a report","portal",1)]}],
 [/(file|pdf|document|ফাইল).{0,14}(name|naam|nam|নাম)|(name|nam|নাম).{0,14}(file|pdf|ফাইল)/,["You write the report on the website, so only your Google Drive folder needs a name. For example: AB_Turag_JU_2027-01. That is AB, your cluster team, your campus, then the year and month."],["রিপোর্ট ওয়েবসাইটেই লিখবেন, তাই শুধু Google Drive ফোল্ডারের নাম দিন। যেমন: AB_Turag_JU_2027-01। মানে AB, ক্লাস্টার টিম, ক্যাম্পাস, তারপর বছর ও মাস।"],gF],
@@ -5341,7 +5341,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
     youth: [['campus', 'Monthly Youth Ambassador log', ['Students and clubs you reached', 'Activities you supported', 'People who want to join']],
       ['activity', 'Activity report', ['Title, date and place', 'Number of participants', '3 to 5 photos']],
       ['outreach', 'Outreach map', ['Ten student clubs, groups or contacts on your campus', 'Who you spoke to and the next step']]],
-    intern: [['cluster', 'Monthly cluster report (Cluster Lead)', ['Status of every campus in your cluster', 'Compliance: reports, attendance, activities', 'Highlights, risks and support needed']],
+    intern: [['cluster', 'Monthly cluster report (Cluster Lead)', ['Numbers for your cluster and every campus', 'Intern engagement: active or not, tasks finished', 'Quick Yes or No answers. Nothing is compulsory']],
       ['dashboard', 'Monthly data dashboard (MER Lead)', ['Members, activities and participants by campus', 'Which reports arrived on time', 'Notes on missing or doubtful data']],
       ['workplan', 'Work plan or self-assessment', ['Your goals and monthly milestones', 'What you have completed', 'Support you need']]]
   };
@@ -5361,7 +5361,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
   function timing(id) { var l = DL[id === 'campus' ? 'campus' : id], d = l && l[$('#xrM').selectedIndex]; if (FIXED[id]) d = FIXED[id][0]; if (!d) return 'no fixed date';
     var n = Math.round((new Date(today + 'T00:00:00+06:00') - new Date(d + 'T00:00:00+06:00')) / 864e5); return (n <= 0 ? 'on time' : 'late by ' + n + (n === 1 ? ' day' : ' days')) + ' (due ' + fmt(d) + ')'; }
   /* The same sections as the Word report forms. Column: [label, type, options]. Types: n number, d date, s list, a long text, u link, c tick box */
-  var RF_AT = ['Session or seminar', 'Training', 'Axiom Camp', 'Hackathon', 'Volunteer training', 'Volunteer work', 'Awareness campaign', 'Other'], RF_REQ = 1;
+  var RF_AT = ['Session or seminar', 'Training', 'Axiom Camp', 'Hackathon', 'Volunteer training', 'Volunteer work', 'Awareness campaign', 'Other'], RF_REQ = 1, RF_YN = ['Yes', 'No'];
   var RF_FORM = {
     campus: [
       ['Report details', '', { p: [['Cluster team', 's', 'TEAMS', 'Team'], ['Unit leader (Convener or President)'], ['Cluster Lead'], ['Prepared by (Secretary)'], ['Type of campus', 's', ['Unit', 'Focal Point']]] }],
@@ -5388,16 +5388,11 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
       ['Student feedback and problems', 'What students said, clubs you contacted, and anything you need help with.', { t: 'Feedback and problems' }],
       ['My plan for next month', '', { t: 'Plan for next month' }]],
     cluster: [
-      ['Report details', '', { p: [['Cluster Lead'], ['Programme Development Lead'], ['MER Lead'], ['Campuses in cluster', 'n']] }],
-      ['Summary of the month', 'Three to five sentences: the main result, the main problem, and what happens next.', { t: 'Summary', q: RF_REQ }],
-      ['The cluster in numbers', 'The MER Lead gives these numbers from the tracker.', { g: ['Active campuses', 'Active members', 'New sign-ups', 'Activities held', 'Total participants', 'Campus reports received on time', 'Positive participant feedback (%)'] }],
-      ['Status of every campus', 'Choose your cluster team above and its campuses appear here.', { r: '', f: 'CAMPUSES', c: [['Report', 's', ['On time', 'Late', 'Not received']], ['Activities', 'n'], ['Participants', 'n'], ['Status', 's', ['On track', 'Needs support', 'Inactive']], ['What is needed']] }],
-      ['Work done by each team member', 'Write finished work only, with a link or a number where you can.', { r: '', f: ['Cluster Lead', 'Programme Development Lead', 'MER Lead'], c: [['Done this month', 'a'], ['Late or not finished, and why', 'a']] }],
-      ['Problems and risks', 'Say which campus it is, and what you have already tried.', { r: 'Problem', m: 3, c: [['Problem or risk'], ['Campus'], ['Action taken'], ['Support needed']] }],
-      ['Decisions needed from the National Executive Board', '', { r: 'Decision', m: 2, c: [['Decision needed'], ['Reason'], ['Needed by', 'd']] }],
-      ['Plan for next month', 'Give every task one person and one date.', { r: 'Plan', m: 4, c: [['Task'], ['Responsible person'], ['Deadline', 'd']] }],
-      ['Evidence links', '', { p: [['Cluster tracker', 'u'], ['Monthly dashboard', 'u']] }],
-      ['Final check', '', { k: ['Every campus in the cluster has a line in the status section.', 'The numbers match the tracker, and missing numbers are marked “not received”.', 'People in the photos gave consent. No phone or ID numbers are in the folder.', 'The link opens for someone outside our team.'] }]]
+      ['The cluster in numbers', 'Numbers and Yes or No only. Nothing here is compulsory, so leave a line empty if you do not have it.', { g: ['Active campuses', 'Active members', 'New sign-ups', 'Activities held', 'Total participants', 'Campus reports received on time', 'Positive participant feedback (%)'] }],
+      ['Every campus', 'Choose your cluster team above and its campuses appear here.', { r: '', f: 'CAMPUSES', c: [['Report received', 's', RF_YN], ['Activity held', 's', RF_YN], ['Activities', 'n'], ['Participants', 'n'], ['Needs support', 's', RF_YN]] }],
+      ['Intern engagement', 'One short block for each member of the team.', { r: '', f: ['Cluster Lead', 'Programme Development Lead', 'MER Lead'], c: [['Active this month', 's', RF_YN], ['Joined the weekly stand-ups', 's', RF_YN], ['Tasks finished', 'n'], ['Tasks late', 'n'], ['Campuses contacted', 'n']] }],
+      ['Team work this month', '', { p: [['Weekly stand-up held', 's', RF_YN], ['Tracker updated every week', 's', RF_YN], ['Every campus contacted', 's', RF_YN], ['Review held with campus leaders', 's', RF_YN], ['Monthly dashboard shared', 's', RF_YN], ['Problems solved', 'n'], ['Problems still open', 'n'], ['Need a decision from the National Executive Board', 's', RF_YN]] }],
+      ['Short note', 'Only if you want to explain something.', { t: 'Note (optional)' }]]
   };
   var RF_RF = $('#xrF'), RF_rk = '', RF_rn = 0;
   function rf_fkey() { var r = $('#xRole').value, t = $('#xType').value; return t === 'activity' || t === 'cluster' || t === 'log' ? t : t === 'campus' ? (r === 'youth' ? 'log' : 'campus') : ''; }
@@ -5458,7 +5453,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
     detail();
   }
   function cur() { var r = $('#xRole').value, id = $('#xType').value; return TYPES[r].filter(function (t) { return t[0] === id; })[0] || TYPES[r][0]; }
-  function detail() { var t = cur(); var k = rf_fkey(); $('#xrKw').hidden = !k || k === 'activity'; $('#xrHw').hidden = $('#xrPw').hidden = !!k; rf_build(k); $('#xDue').innerHTML = due(t[0]); $('#xInc').innerHTML = t[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
+  function detail() { var t = cur(); var k = rf_fkey(); $('#xrKw').hidden = !k || k === 'activity'; $('#xrHw').hidden = $('#xrPw').hidden = !!k; rf_build(k); $$('#xPortal .x-op').forEach(function (e) { e.hidden = k !== 'cluster'; }); $('#xDue').innerHTML = due(t[0]); $('#xInc').innerHTML = t[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
   if (f) {
     var MO = +new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Dhaka', month: 'numeric' }) - 1, teams = [], camps = [];
     $$('#xUnits tr').forEach(function (tr) { if (!tr.cells[0]) return; camps.push(tr.cells[0].textContent.trim()); var k = tr.getAttribute('data-t'); if (k && teams.indexOf(k) < 0) teams.push(k); });
@@ -5473,11 +5468,11 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
       var t = cur();
       var v = function (id) { return $(id).value.trim().replace(/\s+/g, ' '); }, er = $('.x-rf-er'), it = $('#xRole').value === 'intern',
         bad = [['#xrN', /\S{2}/, 'Please enter your full name.'], ['#xrE', /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please enter a valid email address.'], ['#xrC', /\S{2}/, it ? 'Please enter your cluster team.' : 'Please enter your campus.']].concat($('#xrKw').hidden ? [] : [['#xrK', /\S{2}/, 'Please write the new skills learned this month. Write None if there is nothing new.']], [['#xrD', /^https:\/\/(drive|docs)\.google\.com\/\S{8,}$/i, 'Please paste your Google Drive link. It starts with https://drive.google.com/']])
-          .filter(function (x) { var w = !x[1].test(v(x[0])); $(x[0]).setAttribute('aria-invalid', String(w)); return w; })[0];
+          .filter(function (x) { var w = !x[1].test(v(x[0])) && !(RF_rk === 'cluster' && /xr[KD]$/.test(x[0]) && !v(x[0])); $(x[0]).setAttribute('aria-invalid', String(w)); return w; })[0];
       var ms = bad && /xr[NEC]$/.test(bad[0]) ? 0 : RF_rk ? rf_miss() : 0; if (ms) { $$('#xrF [aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); }); ms[0].setAttribute('aria-invalid', 'true'); bad = [ms[0], 0, ms[1]]; }
       if (bad) { er.textContent = bad[2]; er.hidden = false; $('.x-rf-ok').hidden = true; (bad[0].focus ? bad[0] : $(bad[0])).focus(); return; } er.hidden = true;
       var G = RF_rk ? rf_gather() : {}, name = t[1].replace(/ \(.*\)$/, ''), role = $('#xRole').selectedOptions[0].text,
-        body = ['Report: ' + name, 'Role: ' + role, 'Name: ' + v('#xrN'), 'Email: ' + v('#xrE'), (it ? 'Cluster team: ' : 'Campus: ') + v('#xrC'), 'Month: ' + $('#xrM').value, 'Participants: ' + ((RF_rk ? G.part : v('#xrP')) || 'Not given')].concat(RF_rk === 'campus' ? ['Programmes held: ' + G.act, 'Self-initiated activities: ' + G.own, 'Meetings held: ' + G.meet] : [], $('#xrKw').hidden ? [] : ['New skills learned: ' + v('#xrK')], ['Drive link: ' + v('#xrD')], RF_rk ? G.text : ['', 'Problem or help needed:', $('#xrH').value.trim() || 'None']).join('\n');
+        body = ['Report: ' + name, 'Role: ' + role, 'Name: ' + v('#xrN'), 'Email: ' + v('#xrE'), (it ? 'Cluster team: ' : 'Campus: ') + v('#xrC'), 'Month: ' + $('#xrM').value, 'Participants: ' + ((RF_rk ? G.part : v('#xrP')) || 'Not given')].concat(RF_rk === 'campus' ? ['Programmes held: ' + G.act, 'Self-initiated activities: ' + G.own, 'Meetings held: ' + G.meet] : [], $('#xrKw').hidden ? [] : ['New skills learned: ' + (v('#xrK') || 'None')], ['Drive link: ' + (v('#xrD') || 'Not given')], RF_rk ? G.text : ['', 'Problem or help needed:', $('#xrH').value.trim() || 'None']).join('\n');
       ASP_DONE(f, $('.x-rf-ok'), 'Report: ' + name + ', ' + $('#xrM').value + ' (' + v('#xrC') + ')', v('#xrN') + ', ' + v('#xrE') + ', ' + v('#xrC'), body, '', 'Received: ' + fmt(today) + '\nTiming: ' + timing(t[0]));
     });
   }
