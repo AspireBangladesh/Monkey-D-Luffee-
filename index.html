@@ -2504,8 +2504,8 @@ html body #operations:not([data-tab=start]){padding-top:22px!important}
 .op-ti{display:none}
 @media (min-width:761px){
 html body #operations{padding-top:0!important}
-html body #operations>.w{max-width:1240px}
-html body #operations .op-h{position:relative;isolation:isolate;max-width:none!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 48px;align-items:center;margin:0 0 32px!important;padding:34px 0 34px!important}
+html body #operations>.w{max-width:1040px}
+html body #operations .op-h{position:relative;isolation:isolate;max-width:none!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 48px;align-items:center;margin:0 0 32px!important;padding:44px 0 40px!important}
 html body #operations .op-h::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:radial-gradient(46% 90% at 74% 50%,rgba(34,130,78,.16),rgba(34,130,78,0) 75%),#06120e}
 html body #operations.x-light .op-h .x-tag{grid-column:1;justify-self:start;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:#b4e170!important;-webkit-text-fill-color:#b4e170}
 html body #operations.x-light .op-h h2,html body #operations.x-light .op-h h2 .hw{color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:46px!important;line-height:1.12!important}
@@ -2530,7 +2530,7 @@ html body #operations .x-phases div{border-top-width:1px;padding:14px}
 html body #operations .x-pane[data-x=overview] .x-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media (min-width:1024px){
-html body #operations>.w{display:grid;grid-template-columns:234px minmax(0,1fr);column-gap:36px;align-items:start}
+html body #operations>.w{display:grid;grid-template-columns:216px minmax(0,1fr);column-gap:28px;align-items:start}
 html body #operations .op-h,html body #operations .op-tabs-at{grid-column:1/-1}
 html body #operations .op-tabs{grid-column:1;grid-row:3;position:sticky;top:84px;display:flex;flex-direction:column;align-items:stretch;gap:3px;margin:0!important;padding:10px!important;border:1px solid rgba(15,60,42,.1)!important;border-radius:16px!important;background:#fff!important;overflow:visible;box-shadow:0 14px 30px -24px rgba(10,40,28,.5)!important}
 html body #operations .op-tabs button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 12px!important;border-radius:10px!important;background:none;color:#2b3a32;font-size:15.5px!important;font-weight:600;line-height:1.25;text-align:left;white-space:normal!important}
@@ -2648,6 +2648,11 @@ html body #operations .ucp{max-width:none;margin:12px 0 0}html body #operations 
 html body #operations #verify{max-width:none;margin:0!important}
 @media (max-width:760px){.cp-t{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cp-t button{padding:10px 4px}.cp-t b{font-size:14.5px}.cp-t span{font-size:12.5px}.cp-b{padding:18px 18px 8px}.cp-b ul{columns:1}
 .cp-h6{grid-template-columns:repeat(2,minmax(0,1fr))}html body .cp-h6 button{padding:13px 13px 14px}.cp-h6 b{font-size:16px}.cp-h6 span{font-size:13.5px}.cp-h6 em{margin-top:4px;font-size:13px}}
+/* Every inner page opens the same way: same title size, same space, same left edge */
+html body #crisis .sh>.x-tag{display:none!important}
+@media (min-width:761px){html body section.x-first:not(#operations){padding-top:44px!important}html body section.x-first .w>.sh:first-child{max-width:none!important}html body section.x-first .w>.sh:first-child>p{max-width:62ch}
+html body section.x-first .w>.sh:first-child h2,html body section.x-first .x-intro .sh h2,html body #contact.x-first h2,html body #operations.x-light .op-h h2{font-size:48px!important;line-height:1.12!important}html body #operations .op-due{width:320px}}
+@media (max-width:760px){html body #operations .op-h{padding-top:18px!important}html body #operations.x-light .op-h h2,html body #contact h2{font-size:27px!important}}
 </style>
 </head>
 <body>
