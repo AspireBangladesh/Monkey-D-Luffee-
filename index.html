@@ -2741,6 +2741,7 @@ html body #xReq .x-dlg-x{position:sticky!important;float:right;top:0;right:auto!
 html body #xReq input,html body #xReq select,html body #xReq textarea{font-size:16px!important}
 html body #xReq form .btn[type=submit]{width:100%;justify-content:center}
 }
+html body #xPortal .xr3[hidden]{display:none!important}html body #xPortal .xr3-h{display:block;font-weight:600;margin:0 0 8px}html body #xPortal .xr3-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}html body #xPortal .xr3-g label{display:flex!important;flex-direction:column;justify-content:space-between;gap:6px;height:100%;margin:0!important}html body #xPortal .xr3-g input{width:100%!important;min-height:46px}html body #xPortal .xr3 small{display:block;margin-top:8px}@media (max-width:760px){html body #xPortal .xr3-g{grid-template-columns:1fr;gap:10px}}
 /* Every inner page opens the same way: same title size, same space, same left edge */
 html body #crisis .sh>.x-tag{display:none!important}
 @media (min-width:761px){html body section.x-first:not(#operations){padding-top:44px!important}html body section.x-first .w>.sh:first-child{max-width:none!important}html body section.x-first .w>.sh:first-child>p{max-width:62ch}
@@ -3408,6 +3409,7 @@ paint();renderOverview();
    <div class="x-field"><label for="xrE">Email</label><input id="xrE" type="email" maxlength="80" autocomplete="email" inputmode="email"></div>
    <div class="x-field"><label for="xrC" id="xrCl">Campus</label><input id="xrC" type="text" maxlength="100" list="xrL" autocomplete="off" placeholder="Start typing your university"><datalist id="xrL"></datalist></div>
    <div class="x-field"><label for="xrM">Month of this report</label><select id="xrM"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+   <div class="x-field xw xr3" id="xrQ"><span class="xr3-h" id="xrQh">This month, how many? Write 0 if none.</span><div class="xr3-g" role="group" aria-labelledby="xrQh"><label for="xrA">Programmes held<input id="xrA" type="number" min="0" max="99" inputmode="numeric"></label><label for="xrS">Self-initiated activities<input id="xrS" type="number" min="0" max="99" inputmode="numeric"></label><label for="xrG">Meetings held<input id="xrG" type="number" min="0" max="99" inputmode="numeric"></label></div><small>A self-initiated activity is one your own team thought of and started.</small></div>
    <div class="x-field xw" id="xrPw"><label for="xrP">Number of participants (optional)</label><input id="xrP" type="number" min="0" max="5000" inputmode="numeric"></div>
    <div class="x-field xw"><label for="xrD">Google Drive link to your report</label><input id="xrD" type="url" maxlength="400" autocomplete="off" inputmode="url" placeholder="https://drive.google.com/..."></div>
    <div class="x-field xw"><label for="xrH">Any problem, or help you need? (optional)</label><textarea id="xrH" rows="3" maxlength="600"></textarea></div>
@@ -5357,7 +5359,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
     detail();
   }
   function cur() { var r = $('#xRole').value, id = $('#xType').value; return TYPES[r].filter(function (t) { return t[0] === id; })[0] || TYPES[r][0]; }
-  function detail() { var t = cur(); $('#xBoth').hidden = !($('#xRole').value !== 'intern' && (t[0] === 'activity' || t[1].indexOf('Monthly campus') === 0)); $('#xDue').innerHTML = due(t[0]); $('#xInc').innerHTML = t[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
+  function detail() { var t = cur(); $('#xrQ').hidden = !/^(campus|cluster)$/.test(t[0]); $('#xBoth').hidden = !($('#xRole').value !== 'intern' && (t[0] === 'activity' || t[1].indexOf('Monthly campus') === 0)); $('#xDue').innerHTML = due(t[0]); $('#xInc').innerHTML = t[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
   if (f) {
     var MO = +new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Dhaka', month: 'numeric' }) - 1, teams = [], camps = [];
     $$('#xUnits tr').forEach(function (tr) { if (!tr.cells[0]) return; camps.push(tr.cells[0].textContent.trim()); var k = tr.getAttribute('data-t'); if (k && teams.indexOf(k) < 0) teams.push(k); });
@@ -5370,11 +5372,11 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
       e.preventDefault();
       var t = cur();
       var v = function (id) { return $(id).value.trim().replace(/\s+/g, ' '); }, er = $('.x-rf-er'), it = $('#xRole').value === 'intern',
-        bad = [['#xrN', /\S{2}/, 'Please enter your full name.'], ['#xrE', /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please enter a valid email address.'], ['#xrC', /\S{2}/, it ? 'Please enter your cluster team.' : 'Please enter your campus.'], ['#xrD', /^https:\/\/(drive|docs)\.google\.com\/\S{8,}$/i, 'Please paste your Google Drive link. It starts with https://drive.google.com/']]
+        bad = [['#xrN', /\S{2}/, 'Please enter your full name.'], ['#xrE', /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please enter a valid email address.'], ['#xrC', /\S{2}/, it ? 'Please enter your cluster team.' : 'Please enter your campus.']].concat($('#xrQ').hidden ? [] : [['#xrA', /^\d{1,2}$/, 'Please write how many programmes you held. Write 0 if none.'], ['#xrS', /^\d{1,2}$/, 'Please write how many self-initiated activities you did. Write 0 if none.'], ['#xrG', /^\d{1,2}$/, 'Please write how many meetings you held. Write 0 if none.']], [['#xrD', /^https:\/\/(drive|docs)\.google\.com\/\S{8,}$/i, 'Please paste your Google Drive link. It starts with https://drive.google.com/']])
           .filter(function (x) { var w = !x[1].test(v(x[0])); $(x[0]).setAttribute('aria-invalid', String(w)); return w; })[0];
       if (bad) { er.textContent = bad[2]; er.hidden = false; $('.x-rf-ok').hidden = true; $(bad[0]).focus(); return; } er.hidden = true;
       var name = t[1].replace(/ \(.*\)$/, ''), role = $('#xRole').selectedOptions[0].text,
-        body = ['Report: ' + name, 'Role: ' + role, 'Name: ' + v('#xrN'), 'Email: ' + v('#xrE'), (it ? 'Cluster team: ' : 'Campus: ') + v('#xrC'), 'Month: ' + $('#xrM').value, 'Participants: ' + (v('#xrP') || 'Not given'), 'Drive link: ' + v('#xrD'), '', 'Problem or help needed:', $('#xrH').value.trim() || 'None'].join('\n');
+        body = ['Report: ' + name, 'Role: ' + role, 'Name: ' + v('#xrN'), 'Email: ' + v('#xrE'), (it ? 'Cluster team: ' : 'Campus: ') + v('#xrC'), 'Month: ' + $('#xrM').value, 'Participants: ' + (v('#xrP') || 'Not given')].concat($('#xrQ').hidden ? [] : ['Programmes held: ' + v('#xrA'), 'Self-initiated activities: ' + v('#xrS'), 'Meetings held: ' + v('#xrG')], ['Drive link: ' + v('#xrD'), '', 'Problem or help needed:', $('#xrH').value.trim() || 'None']).join('\n');
       ASP_DONE(f, $('.x-rf-ok'), 'Report: ' + name + ', ' + $('#xrM').value + ' (' + v('#xrC') + ')', v('#xrN') + ', ' + v('#xrE') + ', ' + v('#xrC'), body, '', 'Received: ' + fmt(today) + '\nTiming: ' + timing(t[0]));
     });
   }
