@@ -2703,6 +2703,13 @@ html body .x-fmore a{display:inline-flex!important;align-items:center!important;
 html body #scPP{position:relative!important}
 html body #scPP::after{content:"";position:absolute;inset:-8px}
 }
+/* partnership form on a phone: one clean column */
+@media (max-width:760px){
+html body .x-prop-f label{display:block!important;margin-bottom:14px!important}
+html body .x-prop-f .x-don-err{margin:0 0 10px!important}
+html body .x-prop-f button[type=submit]{display:flex!important;width:100%!important;justify-content:center!important;margin:4px 0 0!important}
+html body .x-prop-f .x-don-note{display:block!important;margin:12px 0 4px!important;line-height:1.5!important}
+}
 /* Every inner page opens the same way: same title size, same space, same left edge */
 html body #crisis .sh>.x-tag{display:none!important}
 @media (min-width:761px){html body section.x-first:not(#operations){padding-top:44px!important}html body section.x-first .w>.sh:first-child{max-width:none!important}html body section.x-first .w>.sh:first-child>p{max-width:62ch}
