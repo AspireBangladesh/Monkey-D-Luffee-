@@ -5208,6 +5208,8 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
     if (scrollY > y || jump) scrollTo({ top: y, behavior: jump || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
   function opHash(h) { if (HASH[h]) { if (window.ASPIRE_GO) window.ASPIRE_GO('operations'); setTimeout(function () { opGo(HASH[h], true); }, 30); } }
+  /* a link from another page to #verify lands on the box itself */
+  if (location.hash === '#verify') { var vGo = function () { if (vGo.stop) return; var v = $('#verify'); if (v && v.offsetWidth) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 110, behavior: 'instant' }); }; ['wheel', 'touchstart', 'keydown'].forEach(function (n) { addEventListener(n, function () { vGo.stop = 1; }, { once: true, passive: true }); }); [600, 1300].forEach(function (t) { setTimeout(vGo, t); }); }
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) { var i = a.getAttribute('href').slice(1); if (HASH[i]) e.preventDefault(); opHash(i); if (i === 'verify') setTimeout(function () { var v = $('#verify'); if (v) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 110, behavior: 'instant' }); }, 500); } });
   var opSec = $('#operations'); if (opSec) opSec.addEventListener('click', function (e) { var b = e.target.closest('[data-op]'); if (b) opGo(b.getAttribute('data-op')); });
   var OP = {
