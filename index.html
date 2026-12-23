@@ -3461,7 +3461,7 @@ paint();renderOverview();
  /* committee term: 12 months is a full year, 10 or 11 months get special consideration */
  function mon(a){var m=$('#cq'+a+'1').selectedIndex,y=+$('#cq'+a+'2').value;return m&&y?y*12+m-1:null}
  function served(){var a=mon('S'),b=mon('E');return a===null||b===null?null:b-a+1}
- function verdict(n){return n>=12?'full term of one year':n>=10?'special consideration, 10 months or more':'less than 10 months, the team will decide'}
+ function verdict(n){return n>=12?'full term of one year':n>=10?'special consideration':'less than 10 months, the team will decide'}
  function when(a){return $('#cq'+a+'1').value+' '+$('#cq'+a+'2').value}
  function term(){var n=served();$('#cqTm').textContent=n===null?'A full term is one year (12 months).':n<1?'The end must be after the start.':n+(n===1?' month':' months')+': '+verdict(n)+'.'}
  ['#cqS1','#cqS2'].forEach(function(q){$(q).addEventListener('change',function(){var a=mon('S');if(a!==null&&mon('E')===null){var e=a+11,y=Math.floor(e/12);$('#cqE1').selectedIndex=e%12+1;$('#cqE2').value=y}term()})});['#cqE1','#cqE2'].forEach(function(q){$(q).addEventListener('change',term)});
