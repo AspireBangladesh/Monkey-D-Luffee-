@@ -27,3 +27,8 @@ figure{margin:24px 0 0}td{overflow-wrap:anywhere}html:lang(bn) :is(td,th,.c p,.b
 .end .r{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0 0 20px}.end p{color:#9fb3a8;font-size:.92rem;margin:0}
 @media (max-width:720px){.g{grid-template-columns:1fr}.top .w{flex-wrap:wrap;gap:0 16px;padding-top:12px}.top nav{margin:0;width:100%}h2{margin-top:44px}
 .t thead{position:absolute;left:-9999px}.t tr{display:block;padding:12px 18px;border-top:1px solid var(--line)}.t tbody tr:first-child{border-top:0}.t th,.t td{display:block;padding:1px 0;border:0}}
+
+/* easy to tap on a phone */
+@media (max-width:760px){footer.end .r{gap:4px 18px!important}footer.end .r a{display:inline-flex;align-items:center;min-height:40px;min-width:40px}main a[href^="mailto:"],main li>a,main nav a,nav.crumb a,.crumb a{display:inline-block;padding:7px 0}}
+@media (min-width:761px){table td:last-child:nth-child(4){white-space:nowrap}footer.end .r{gap:10px 20px}}
+@media (max-width:760px){html[lang=bn] main a[href^="mailto:"]{font-size:clamp(.72rem,3.4vw,.86rem);white-space:nowrap}}
