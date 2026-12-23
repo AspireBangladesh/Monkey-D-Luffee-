@@ -2676,6 +2676,14 @@ html body #crisis .xm-live{display:grid!important;grid-template-columns:repeat(2
 /* Submit a report: the same green as the selected menu item */
 html body #operations .x-pane[data-x=start] .op-c:first-child{background:#0f6b4b!important;border-color:#0f6b4b!important;color:#fff!important}
 html body #operations .x-pane[data-x=start] .op-c:first-child :is(b,span,em,.op-m){color:#fff!important}html body #operations .x-pane[data-x=start] .op-c:first-child .op-i{background:rgba(255,255,255,.16)!important;stroke:#fff!important}html body #operations .x-pane[data-x=start] .op-c:first-child::after{border-color:#fff!important}
+/* Kibou on a phone: a full-screen chat that always ends just above the keyboard */
+@media (max-width:760px){html.k-on,html.k-on body{overflow:hidden!important;overscroll-behavior:none}
+html body #ai-panel{top:var(--vvt,0px)!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:var(--vvh,100dvh)!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:0 0 0 100vh var(--card)!important;z-index:9000!important;transform:none!important}
+html body #ai-panel:not(.open){box-shadow:none!important}
+html body #ai-panel .ai-h{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px!important}html body #ai-panel .ai-x{width:44px!important;height:44px!important;font-size:1.5rem!important}
+html body #ai-panel .ai-f{align-items:center;padding:10px 12px!important}html body #ai-panel .ai-f input{min-height:48px;font-size:16px!important}html body #ai-panel .ai-f button{width:48px!important;height:48px!important;flex:none}
+html body #ai-panel .ai-note{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+html body #ai-panel.kb .ai-h{padding-top:6px!important;padding-bottom:6px!important}html body #ai-panel.kb .ai-ht span,html body #ai-panel.kb .ai-note,html body #ai-panel.kb .ai-chips{display:none!important}}
 /* Every inner page opens the same way: same title size, same space, same left edge */
 html body #crisis .sh>.x-tag{display:none!important}
 @media (min-width:761px){html body section.x-first:not(#operations){padding-top:44px!important}html body section.x-first .w>.sh:first-child{max-width:none!important}html body section.x-first .w>.sh:first-child>p{max-width:62ch}
@@ -4613,8 +4621,8 @@ return p.then(function(res){return new Promise(function(ok){setTimeout(function(
 function ask(q){q=(q||"").trim();if(!q)return;addMe(q);hist.push({role:"user",content:q});var t=typing();chain=chain.then(function(){return reply(q,t)}).catch(function(){try{t.remove()}catch(e){}})}
 function open(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");btn.setAttribute("aria-expanded","true");btn.setAttribute("aria-label","Close Kibou AI");tip.classList.remove("show");
 if(!started){started=true;addBot(R([greet()+" I'm Kibou AI, Aspire Bangladesh's assistant. Ask me about Aspire, or anything else, in English or Bangla.","বাংলায়ও লিখতে পারেন।"],[A.ask("Probaho","Tell me about Probaho"),A.ask("Submit a report","How do I submit a report?"),A.ask("কী কী পারো?","তুমি কী কী পারো?")]))}
-build();if(window.matchMedia&&matchMedia("(hover:hover)").matches)setTimeout(function(){inp.focus()},60)}
-function close(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open Kibou AI")}
+fit();document.documentElement.classList.add("k-on");build();if(window.matchMedia&&matchMedia("(hover:hover)").matches)setTimeout(function(){inp.focus()},60)}
+function close(){inp.blur();panel.classList.remove("open","kb");document.documentElement.classList.remove("k-on");panel.setAttribute("aria-hidden","true");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open Kibou AI")}
 btn.addEventListener("click",function(){panel.classList.contains("open")?close():open()});
 tip.addEventListener("click",open);xb.addEventListener("click",function(){close();btn.focus()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open")){close();btn.focus()}});
@@ -4626,10 +4634,11 @@ sendBtn.addEventListener("mousedown",function(e){e.preventDefault()});
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing&&!e.shiftKey){e.preventDefault();send()}});
 /* keep the input visible above the phone keyboard */
 var vv=window.visualViewport;
-function fit(){if(!vv)return;panel.style.setProperty("--vvh",vv.height+"px");panel.style.setProperty("--vvt",vv.offsetTop+"px")}
+var last=0;function fit(){if(!vv)return;var h=Math.round(vv.height);panel.style.setProperty("--vvh",h+"px");panel.style.setProperty("--vvt",Math.round(vv.offsetTop)+"px");
+var k=window.innerWidth<=760&&panel.classList.contains("open")&&document.activeElement===inp&&Math.max(document.documentElement.clientHeight,window.innerHeight)-h>120;panel.classList.toggle("kb",k);if(h!==last){last=h;if(panel.classList.contains("open"))down()}}
 if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
-inp.addEventListener("focus",function(){if(window.innerWidth<=520){fit();panel.classList.add("kb");setTimeout(down,300)}});
-inp.addEventListener("blur",function(){setTimeout(function(){if(document.activeElement!==inp)panel.classList.remove("kb")},150)});
+inp.addEventListener("focus",function(){[0,120,300,600].forEach(function(t){setTimeout(fit,t)})});
+inp.addEventListener("blur",function(){[60,300].forEach(function(t){setTimeout(fit,t)})});
 [["Probaho","Tell me about Probaho"],["What's next?","What's coming up next?"],["Live alerts","Any alerts today?"],["Join as volunteer","How can I join as a volunteer?"],["Campus ambassador","How do I become a campus ambassador?"],["Report forms and guides","Where are the report forms?"],["ফর্ম কোথায়?","রিপোর্ট ফর্ম কোথায় পাব?"],["Our programs","What programs do you run?"],["Contact us","How can I contact you?"],["Help","help"]].forEach(function(c){var b=el("button","ai-chip",c[0]);b.type="button";b.addEventListener("click",function(){ask(c[1])});b.addEventListener("mousedown",function(e){e.preventDefault()});chipBox.appendChild(b)});
 var seen=false;try{seen=sessionStorage.getItem("aspire_ai_tip")==="1"}catch(e){}
 var tA,tB;window.ASPIRE_ASK=function(w){clearTimeout(tA);clearTimeout(tB);tip.classList.remove("show");tA=setTimeout(function(){if(panel.classList.contains("open"))return;tip.classList.add("show");tB=setTimeout(function(){tip.classList.remove("show")},4500)},w)};ASPIRE_ASK(1500);
