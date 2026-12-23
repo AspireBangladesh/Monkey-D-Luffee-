@@ -3016,15 +3016,15 @@ ASP_DONE(f,f.querySelector('.x-sent'),'Partnership proposal: '+t+' ('+o+')',n+',
   <ol class="x-enr-steps">
    <li><b>Send Money, any amount</b><span class="x-enr-pay"><button type="button" class="x-copy" data-copy="01731902735"><em>bKash</em>01731902735<small>Copy</small></button><button type="button" class="x-copy" data-copy="01521114170"><em>Nagad</em>01521114170<small>Copy</small></button></span></li>
    <li><b>Use the reference DN_YourName</b><span>For example, DN_Rahim. Keep your Transaction ID (TrxID).</span></li>
-   <li><b>Get your thank-you card</b><span>Pick a Social Welfare or Ramadan card, add your name and download it.</span></li>
+   <li><b>Get your thank-you card</b><span>Enter your TrxID and name, pick a Social Welfare or Ramadan card and download it.</span></li>
   </ol>
  </div>
  <form class="x-don-f" novalidate>
   <b class="x-enr-h">Your thank-you card</b>
-  <label>Your name<input name="n" type="text" maxlength="40" autocomplete="name" placeholder="For example, Rahim Uddin" required></label>
-  <label>Transaction ID (TrxID)<input name="x" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="From your bKash or Nagad message"></label>
-  <fieldset class="x-don-pick"><legend>Choose your card</legend><label><input type="radio" name="t" value="sw-kids" checked><span><img data-k="kids" alt=""><b>Children</b><small>Social Welfare</small></span></label><label><input type="radio" name="t" value="sw-food"><span><img data-k="food" alt=""><b>Food pack</b><small>Social Welfare</small></span></label><label><input type="radio" name="t" value="rm-prayer"><span><img data-k="prayer" alt=""><b>Prayer</b><small>Ramadan</small></span></label><label><input type="radio" name="t" value="rm-food"><span><img data-k="food" alt=""><b>Iftar</b><small>Ramadan</small></span></label></fieldset>
   <fieldset><legend>Sent with</legend><label class="x-don-r"><input type="radio" name="m" value="bKash" checked><span>bKash</span></label><label class="x-don-r"><input type="radio" name="m" value="Nagad"><span>Nagad</span></label></fieldset>
+  <label>bKash or Nagad Transaction ID (TrxID)<input name="x" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="For example, 9KL4M2NQ7P"></label>
+  <label>Your name<input name="n" type="text" maxlength="40" autocomplete="name" placeholder="For example, Rahim Uddin" required></label>
+  <fieldset class="x-don-pick"><legend>Choose your card</legend><label><input type="radio" name="t" value="sw-kids" checked><span><img data-k="kids" alt=""><b>Children</b><small>Social Welfare</small></span></label><label><input type="radio" name="t" value="sw-food"><span><img data-k="food" alt=""><b>Food pack</b><small>Social Welfare</small></span></label><label><input type="radio" name="t" value="rm-prayer"><span><img data-k="prayer" alt=""><b>Prayer</b><small>Ramadan</small></span></label><label><input type="radio" name="t" value="rm-food"><span><img data-k="food" alt=""><b>Iftar</b><small>Ramadan</small></span></label></fieldset>
   <label class="x-don-ok"><input type="checkbox" name="ok" required><span>I have completed my donation.</span></label>
   <p class="x-don-err" role="alert" hidden></p>
   <button class="btn" type="submit">Get my thank-you card</button>
@@ -5087,7 +5087,7 @@ D.addEventListener('click',function(e){
 document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('x-don-f')||f.classList.contains('x-prop-f'))return;e.preventDefault();
  var er=f.querySelector('.x-don-err'),n=(f.n.value||'').replace(/\s+/g,' ').trim(),msg='';
  var x=(f.x.value||'').replace(/\s+/g,'').toUpperCase();
- if(!n){msg='Please enter your name.';f.n.focus()}else if(!x){msg='Please enter your Transaction ID (TrxID). It is in the bKash or Nagad message.';f.x.focus()}else if(!/^(?=.*[0-9])[A-Z0-9]{8,12}$/.test(x)){msg='This Transaction ID does not look right. It has 8 to 12 letters and numbers, with no spaces.';f.x.focus()}else if(!f.ok.checked){msg='Please tick the box once you have completed your donation.';f.ok.focus()}
+ if(!x){msg='Please enter your Transaction ID (TrxID). It is in the bKash or Nagad message.';f.x.focus()}else if(!/^(?=.*[0-9])[A-Z0-9]{8,12}$/.test(x)){msg='This Transaction ID does not look right. It has 8 to 12 letters and numbers, with no spaces.';f.x.focus()}else if(!n){msg='Please enter your name.';f.n.focus()}else if(!f.ok.checked){msg='Please tick the box once you have completed your donation.';f.ok.focus()}
  if(msg){er.textContent=msg;er.hidden=false;return}er.hidden=true;
  var t=new Date(),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],v=function(nm,df){return (f.querySelector('input[name='+nm+']:checked')||{}).value||df};
  f.x.value=x;var mm=v('m','bKash');if(window.ASP_SEND&&ASP_SEND.last!==x)ASP_SEND('Donation: '+mm+' TrxID '+x,n,'Name: '+n+'\nSent with: '+mm+'\nTransaction ID: '+x+'\n\nPlease match this TrxID with the payment before thanking the donor.').then(function(){ASP_SEND.last=x},function(){});
