@@ -2541,6 +2541,9 @@ html body #operations .x-pane{grid-column:2;grid-row:3;min-width:0}
 @media (min-width:761px) and (max-width:900px){html body #operations .op-due{width:270px}html body #operations .op-g{grid-template-columns:1fr 1fr}html body #operations .x-pane[data-x=calendar] .x-two{grid-template-columns:1fr}}
 .op-gt{display:none!important}.x-hw{font-style:normal;white-space:nowrap}
 html body #operations .op-need .op-files b{color:#0f1813}html body #operations .op-need .op-files{margin:6px 0 4px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body #operations .op-uni{margin:30px 0 0}html body #operations .op-uni .op-t{margin:0 0 4px!important;font-size:22px!important}html body #operations .op-uni .op-p{margin:0 0 12px}html body #operations .op-uni .op-p b{color:#0f1813;font-weight:800}
+html body #operations .op-two{display:block!important;margin-top:20px!important}html body #operations .op-rb{margin:0 0 26px}
+@media (min-width:761px){html body #opNext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}html body #opNext li{border-top:0!important}}
 /* Operations on a phone: every section in one icon grid, nothing to slide */
 @media (max-width:760px){
 html body #operations .op-h{background:linear-gradient(115deg,#07150f 0%,#0d3a29 62%,#17593b 100%)!important}
@@ -2795,7 +2798,7 @@ draw();})();</script>
  </div>
 </div></section>
 <section class="x-light" id="campuses"><div class="w"><div class="sh"><h2>Campuses and teams</h2><p class="mute"><b>66 universities in six cluster teams.</b> Tap a team to see its campuses.</p></div>
-<div class="cp-t cp-h6" id="cpT" role="group" aria-label="Cluster teams"></div>
+<div class="cp-t cp-h6 cp-go" id="cpT" role="group" aria-label="Cluster teams"></div>
 </div></section><section id="traincat"><div class="w"><div class="x-hub" id="catalogue">
  <div class="x-hub-h"><div><h3>Training catalogue</h3><p class="x-small" style="margin:4px 0 0">15 trainings by Aspire Bangladesh for university students.</p></div></div>
  <h4 class="x-cat-h">Session trainings <span>2 to 4 hours</span></h4>
@@ -3249,10 +3252,8 @@ paint();renderOverview();
  <div class="x-pane" data-x="start">
  <h3 class="op-t">What do you need today?</h3>
  <div class="op-g"><button type="button" class="op-c" data-op="portal"><svg class="op-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V5M8 8.500L12 4.500l4 4M5 14v4.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V14"/></svg><b>Submit a report</b><small class="op-m">Three easy steps</small><span>Send your monthly or activity report in three steps.</span><em>Go to the report page</em></button><button type="button" class="op-c" data-op="forms"><svg class="op-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h7l4 4V20a.5.500 0 0 1-.5.500h-10.500a.5.500 0 0 1-.5-.500V4a.5.500 0 0 1 .5-.500zM13.500 3.500V8H18M9 12.500h6M9 16h4"/></svg><b>Get report form</b><small class="op-m">Word and Bangla guide</small><span>Unit report, member log and cluster report, with Bangla guides.</span><em>See the forms</em></button><button type="button" class="op-c" data-op="forms" data-gl="1"><svg class="op-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.500-6 0-8 1.500zM12 6.500v13"/></svg><b>Guidelines</b><small class="op-m">English and Bangla</small><span>Your role, reports and conduct, in English and Bangla.</span><em>See the guidelines</em></button><button type="button" class="op-c" data-op="calendar"><svg class="op-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4M8.500 14.500l2.200 2 4-3.800"/></svg><b>Calendar</b><small class="op-m">Deadlines and events</small><span>Deadlines, events and holidays from January to June.</span><em>Open the calendar</em></button><button type="button" class="op-c" data-op="units"><svg class="op-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.500"/></svg><b>Campuses and teams</b><small class="op-m">66 universities</small><span>Find your campus, see the committees and verify a credential.</span><em>Search campuses</em></button><button type="button" class="op-c" data-op="roles"><svg class="op-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.600"/><path d="M5 20c0-4 3-6.300 7-6.300s7 2.300 7 6.300"/></svg><b>Roles</b><small class="op-m">What you do</small><span>What each position does and who it reports to.</span><em>See all roles</em></button><button type="button" class="op-c op-only" data-op="overview"><svg class="op-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="12" r="2.500"/><circle cx="6" cy="18" r="2.500"/><path d="M8.500 6H12a3 3 0 0 1 3 3v.500M8.500 18H12a3 3 0 0 0 3-3v-.500"/></svg><b>How we work</b><small class="op-m">Steps and network</small><span>Activities, steps and the network.</span><em>Open →</em></button><div class="op-files"><h4>Report forms and guidelines</h4><ul><li><span><b>Unit report form</b><small>For campus units</small></span><span class="of-l"><a href="https://drive.google.com/file/d/1Xpulk5Rs4Hm-vR_SpXHBuFTQsfQm6dke/view" target="_blank" rel="noopener" aria-label="Unit report form, Word">Word</a><a href="https://drive.google.com/file/d/18Iz8tcCMW1kVZo6HmlzNGdA33zE9xfYA/view" target="_blank" rel="noopener" lang="bn" aria-label="বাংলা গাইড: ইউনিট ফর্ম">বাংলা গাইড</a></span></li><li><span><b>Cluster report form</b><small>For intern teams</small></span><span class="of-l"><a href="https://drive.google.com/file/d/1MUeslynN7pYLmircKmeyhVFgNQwP6DBY/view" target="_blank" rel="noopener" aria-label="Cluster report form, Word">Word</a><a href="https://drive.google.com/file/d/1f1U43smC7LdU1qDUqEji_ZaJW58doC4F/view" target="_blank" rel="noopener" lang="bn" aria-label="বাংলা গাইড: ইন্টার্ন ফর্ম">বাংলা গাইড</a></span></li><li><span><b>Report rules</b><small>For everyone</small></span><span class="of-l"><a href="https://drive.google.com/file/d/1ko5_Obo_KM1tZMTbL4dKsUpD730jvO1U/view" target="_blank" rel="noopener" lang="bn" aria-label="রিপোর্ট জমা দেওয়ার সহজ নিয়ম">বাংলা নিয়ম</a></span></li><li><span><b>Ambassador Guideline</b><small>PDF</small></span><span class="of-l"><a href="/assets/guides/Aspire_Ambassador_Guideline_2027_English.pdf?v=5" download aria-label="Ambassador Guideline, English PDF">English</a><a href="/assets/guides/Aspire_Ambassador_Guideline_2027_Bangla.pdf?v=5" download lang="bn" aria-label="Ambassador Guideline, Bangla PDF">বাংলা</a></span></li><li><span><b>Intern Guideline</b><small>PDF</small></span><span class="of-l"><a href="/assets/guides/Aspire_Intern_Guideline_2027_English.pdf?v=5" download aria-label="Intern Guideline, English PDF">English</a><a href="/assets/guides/Aspire_Intern_Guideline_2027_Bangla.pdf?v=5" download lang="bn" aria-label="Intern Guideline, Bangla PDF">বাংলা</a></span></li></ul></div></div>
+ <div class="op-uni"><h3 class="op-t">Campuses and teams</h3><p class="op-p"><b>66 universities in six cluster teams.</b> Tap a team to see its campuses.</p><div class="cp-t cp-h6 cp-go" role="group" aria-label="Cluster teams"></div></div>
  <div class="op-two">
-  <div class="op-box"><h3 class="op-t">Choose your role</h3>
-   <div class="op-seg" id="opSeg" role="group" aria-label="Choose your role"><button type="button" data-r="lead" aria-pressed="true">Unit leader</button><button type="button" data-r="sec" aria-pressed="false">Member Secretary</button><button type="button" data-r="mem" aria-pressed="false">Unit member</button><button type="button" data-r="ya" aria-pressed="false">Youth Ambassador</button><button type="button" data-r="int" aria-pressed="false">Intern</button></div>
-   <div id="opRole" aria-live="polite"></div></div>
   <div class="op-box"><h3 class="op-t">Coming next</h3><ul class="op-next" id="opNext"></ul><button type="button" class="op-l" data-op="calendar">See the full calendar</button></div>
  </div>
 
@@ -3312,8 +3313,12 @@ paint();renderOverview();
   </div>
  </div>
  <div class="x-pane" data-x="roles" hidden>
-  <div class="op-ph"><h3>Roles</h3><p>Tap a role to see its work, and who it reports to.</p></div>
-<div class="x-roles"><details class="x-role"><summary><span><b>Cluster Lead</b><small>Internal Affairs &amp; Institutional Relations Executive</small></span><span class="x-rt">Reports to National Executive Board · <i class="x-hw">10–12 h/week</i></span></summary>
+  <div class="op-ph"><h3>Roles</h3><p>Choose your role to see what you do and when.</p></div>
+<div class="op-box op-rb"><h3 class="op-t">Choose your role</h3>
+   <div class="op-seg" id="opSeg" role="group" aria-label="Choose your role"><button type="button" data-r="lead" aria-pressed="true">Unit leader</button><button type="button" data-r="sec" aria-pressed="false">Member Secretary</button><button type="button" data-r="mem" aria-pressed="false">Unit member</button><button type="button" data-r="ya" aria-pressed="false">Youth Ambassador</button><button type="button" data-r="int" aria-pressed="false">Intern</button></div>
+   <div id="opRole" aria-live="polite"></div></div>
+  <h3 class="op-t">All roles</h3>
+  <div class="x-roles"><details class="x-role"><summary><span><b>Cluster Lead</b><small>Internal Affairs &amp; Institutional Relations Executive</small></span><span class="x-rt">Reports to National Executive Board · <i class="x-hw">10–12 h/week</i></span></summary>
  <p>Leads the cluster team and is the main link between Aspire Bangladesh and every campus unit in the cluster.</p><ul><li>Monthly cluster report by the 7th</li><li>Compliance tracker</li><li>Mid-term evaluation scorecards</li><li>Executive Board recommendations</li></ul></details><details class="x-role"><summary><span><b>Programme Development Lead</b><small>Research &amp; Strategy Development Executive</small></span><span class="x-rt">Reports to Cluster Lead · <i class="x-hw">10–12 h/week</i></span></summary>
  <p>Designs and improves the training and programme content campus units deliver.</p><ul><li>Concept note</li><li>One training module a month, February to April</li><li>Leadership Lab toolkit</li><li>Two research briefs and a final paper</li></ul></details><details class="x-role"><summary><span><b>Monitoring, Evaluation &amp; Reporting Lead</b><small>Research &amp; Strategy Development Executive</small></span><span class="x-rt">Reports to Cluster Lead · <i class="x-hw">10–12 h/week</i></span></summary>
  <p>Keeps the cluster’s data accurate and turns it into evidence for decisions.</p><ul><li>Cluster tracker, updated weekly</li><li>Baseline report</li><li>Monthly dashboard by the 10th</li><li>Mid-term and annual impact reporting</li></ul></details><details class="x-role"><summary><span><b>Campus Director &amp; Convener</b><small>Development Executive</small></span><span class="x-rt">Reports to Cluster Lead · <i class="x-hw">5–6 h/week</i></span></summary>
@@ -4914,7 +4919,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
   /* ===== Operations page: quick actions, role guide, next dates ===== */
   function opGo(x, jump) {
     show(x);
-    var y = tabs.parentNode.querySelector('.op-tabs-at').getBoundingClientRect().top + scrollY - 72;
+    var y = tabs.parentNode.querySelector('.op-tabs-at').getBoundingClientRect().top + scrollY - (matchMedia('(max-width:760px)').matches ? 116 : 72);
     if (scrollY > y || jump) scrollTo({ top: y, behavior: jump || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
   function opHash(h) { if (HASH[h]) { if (window.ASPIRE_GO) window.ASPIRE_GO('operations'); setTimeout(function () { opGo(HASH[h], true); }, 30); } }
@@ -4943,7 +4948,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
     b.addEventListener('click', function () { set(!S.classList.contains('nw-on')); }); document.addEventListener('click', function (e) { if (e.target.closest('a[href="#news"]')) set(true); }); if (location.hash === '#news') set(true); })();
   /* ===== Campuses and teams: one list in Operations; Home shows the six teams and opens it ===== */
   (function () {
-    var T = $('#xUnitT'), B = $('#xUnitB'), Q = $('#xUnitQ'), H = $('#cpT'), rows = $$('#xUnits tr'), info = {}, names = [], cur = ''; if (!T || !B || !rows.length) return;
+    var T = $('#xUnitT'), B = $('#xUnitB'), Q = $('#xUnitQ'), H = $$('.cp-go'), rows = $$('#xUnits tr'), info = {}, names = [], cur = ''; if (!T || !B || !rows.length) return;
     $$('#cpData .x-team').forEach(function (a) { var n = a.querySelector('b').textContent.replace('Team ', ''); names.push(n); info[n] = [a.querySelector('span').textContent, a.querySelector('small').textContent]; });
     function of(n) { return rows.filter(function (tr) { return tr.getAttribute('data-t') === n; }); }
     function li(tr, team) { var k = (+tr.cells[3].textContent || 0) + (+tr.cells[4].textContent || 0); return '<li><span>' + esc(tr.cells[0].textContent.trim()) + (team ? '<em>Team ' + esc(tr.getAttribute('data-t')) + '</em>' : '') + '</span><small>' + (/Focal/.test(tr.cells[2].textContent) ? 'Focal Point' : k + (k === 1 ? ' member' : ' members')) + '</small></li>'; }
@@ -4954,8 +4959,8 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
     Q.addEventListener('input', function () { var q = Q.value.toLowerCase().trim(); if (!q) { pick(cur || names[0]); return; } var l = rows.filter(function (tr) { return tr.cells[0].textContent.toLowerCase().indexOf(q) > -1; }); mark('');
       B.innerHTML = '<div class="cp-h"><h3>' + (l.length ? l.length + (l.length === 1 ? ' university' : ' universities') + ' found' : 'No university found') + '</h3>' + (l.length ? '' : '<p>Try another spelling, or the short name.</p>') + '</div><ul>' + l.map(function (tr) { return li(tr, true); }).join('') + '</ul>'; });
     pick(names[0]);
-    if (H) { H.innerHTML = names.map(function (n) { return '<button type="button" data-t="' + esc(n) + '"><b>' + esc(n) + '</b><span>' + of(n).length + ' campuses</span><em>' + esc(info[n][0]) + '</em></button>'; }).join('');
-      H.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pick(b.getAttribute('data-t')); opHash('all-campuses'); }); }
+    H.forEach(function (H) { H.innerHTML = names.map(function (n) { return '<button type="button" data-t="' + esc(n) + '"><b>' + esc(n) + '</b><span>' + of(n).length + ' campuses</span><em>' + esc(info[n][0]) + '</em></button>'; }).join('');
+      H.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pick(b.getAttribute('data-t')); opHash('all-campuses'); }); });
   })();
   /* What's next: show the next five dates, mark the first */
   var shown = 0;
@@ -5018,7 +5023,7 @@ var lg=document.querySelector('nav .lg');if(lg){lg.style.cursor='pointer';lg.add
     function icon(h) { var i = document.createElement('i'); i.className = 'op-acc-i'; i.setAttribute('aria-hidden', 'true'); h.appendChild(i); }
     var mq = window.matchMedia('(max-width:760px)'), hs = [];
     $$('.x-pane[data-x=portal] h3.op-t,.x-pane[data-x=portal] h3.x-h3,.x-pane[data-x=overview] h3.op-t,.x-pane[data-x=overview] h3.x-h3,.x-pane[data-x=calendar] h3.x-h3,.x-pane[data-x=units] h3.op-t,.x-pane[data-x=start] .op-box>h3', O).forEach(function (h) {
-      if (h.closest('#xPortal,.op-acc-b,.x-pane[data-x=portal],.x-pane[data-x=forms]')) return;
+      if (h.closest('#xPortal,.op-acc-b,.x-pane[data-x=portal],.x-pane[data-x=forms],.x-pane[data-x=roles],.op-uni')) return;
       var b = document.createElement('div'), n = h.nextElementSibling; b.className = 'op-acc-b';
       while (n && !/^H3$/.test(n.tagName)) { var nx = n.nextElementSibling; if (n.querySelector('h3')) break; b.appendChild(n); n = nx; }
       if (!b.children.length) return; h.after(b); h.classList.add('op-acc'); icon(h);
