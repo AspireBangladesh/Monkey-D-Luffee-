@@ -70,6 +70,10 @@
 /* back button at the top */
 .back{display:inline-flex;align-items:center;gap:7px;margin:22px 0 0;padding:8px 16px 8px 11px;border:1px solid rgba(255,255,255,.28);border-radius:99px;color:#fff!important;font:600 .92rem/1.2 var(--b);text-decoration:none;transition:background-color .25s,border-color .25s}.back:hover{background:rgba(255,255,255,.1);border-color:#fff}.back:focus-visible{outline:0;box-shadow:var(--ring)}.back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.hero .back+.crumb{padding-top:14px}
 
+/* sample photos never leave an empty space, also on older phones */
+.smp img{height:auto;aspect-ratio:720/1018;object-fit:cover}.smp b{font-size:11px;font-size:5.2cqw}@supports not (aspect-ratio:1){.smp img{height:auto}}
+.fan .rb,.fan .smp{min-width:120px}
+
 :root{--acc:#c8102e;--rb:linear-gradient(135deg,#e3223b 0%,#c8102e 48%,#a00c25 100%)}
 html body header.top{background:#0a0b0f!important}html body header.top nav a[aria-current]{border-color:#ff5d6c!important}
 html body .hero{background:radial-gradient(640px 420px at 0% 0%,rgba(200,16,46,.15),transparent 70%),radial-gradient(700px 480px at 100% 60%,rgba(31,79,224,.13),transparent 70%),#0a0b0f!important}
@@ -89,3 +93,7 @@ html body .fd :is(input,select,textarea):focus,html body .code input:focus{borde
 /* very soft light on the white areas */
 html body{background:radial-gradient(closest-side,rgba(120,178,255,.30),rgba(120,178,255,.12) 55%,rgba(120,178,255,0)) calc(100% + 340px) 420px/1100px 980px repeat-y,radial-gradient(closest-side,rgba(255,150,163,.20),rgba(255,150,163,.07) 55%,rgba(255,150,163,0)) -420px 760px/900px 980px repeat-y,#fff!important}
 @media(max-width:760px){html body{background:radial-gradient(closest-side,rgba(120,178,255,.27),rgba(120,178,255,.10) 55%,rgba(120,178,255,0)) calc(100% + 260px) 500px/620px 900px repeat-y,radial-gradient(closest-side,rgba(255,150,163,.17),rgba(255,150,163,.06) 55%,rgba(255,150,163,0)) -300px 900px/560px 900px repeat-y,#fff!important}}
+/* book covers in the website colours */
+html body .bk .cv{background:radial-gradient(130px 120px at 100% 0,rgba(255,120,135,.55),transparent 70%),linear-gradient(165deg,#d9182f 0%,#a50d24 48%,#1a0a10 100%)!important;text-shadow:none!important}
+html body .bk:nth-child(3n+2) .cv{background:radial-gradient(130px 120px at 100% 0,rgba(130,180,255,.5),transparent 70%),linear-gradient(165deg,#2563eb 0%,#173a9c 48%,#0a0f1f 100%)!important}
+html body .bk:nth-child(3n+3) .cv{background:radial-gradient(150px 130px at 100% 0,rgba(217,24,47,.75),transparent 72%),radial-gradient(130px 120px at 0 100%,rgba(37,99,235,.5),transparent 72%),#0d0f15!important}
