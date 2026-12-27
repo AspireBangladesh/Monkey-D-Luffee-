@@ -67,3 +67,5 @@
 @media (max-width:640px){.bk .cv{width:104px;height:148px;font-size:.84rem;padding:15px 9px 11px 18px}}
 /* white pages: a clear outline on white shapes */
 .side .smp,.box,.bk,.rev,.pick span,.ppl li{outline:1px solid #cbd8d1;outline-offset:-1px}.fd :is(input,select,textarea){border-color:#9fb0a7}
+/* back button at the top */
+.back{display:inline-flex;align-items:center;gap:7px;margin:22px 0 0;padding:8px 16px 8px 11px;border:1px solid rgba(255,255,255,.28);border-radius:99px;color:#fff!important;font:600 .92rem/1.2 var(--b);text-decoration:none;transition:background-color .25s,border-color .25s}.back:hover{background:rgba(255,255,255,.1);border-color:#fff}.back:focus-visible{outline:0;box-shadow:var(--ring)}.back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.hero .back+.crumb{padding-top:14px}
