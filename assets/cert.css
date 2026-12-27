@@ -61,6 +61,8 @@
 /* phones: the sample certificate stays under the form, and the buttons do not cover the text */
 @media (max-width:900px){.side{max-width:none;width:100%;margin:26px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}.side small{margin:0}}
 @media (max-width:640px){.nav{position:static;background:none;margin:22px 0 0;padding:0}.bar{margin-bottom:20px}.pane{padding-top:28px}}
-/* book covers in the colours of the site */
-.bk .cv{background:radial-gradient(120% 70% at 100% 0,rgba(180,225,112,.34),transparent 62%),linear-gradient(160deg,#0f6b4b,#06120e 78%)!important;color:#f4f1e8;border-left:5px solid #b4e170;box-shadow:0 14px 28px -16px rgba(6,18,14,.6)}.bk .cv::before{display:none}.bk .cv em{color:#b4e170;opacity:1}
-.bk:nth-child(2) .cv{background:radial-gradient(120% 70% at 0 100%,rgba(180,225,112,.30),transparent 60%),linear-gradient(200deg,#0d5a41,#06120e 80%)!important}.bk:nth-child(3) .cv{background:radial-gradient(130% 60% at 50% 110%,rgba(180,225,112,.36),transparent 62%),linear-gradient(180deg,#12382b,#06120e)!important}
+/* book covers like the certificates: white paper, the hanging ribbon, the title in the ribbon colour */
+.bk .cv{position:relative;overflow:hidden;background:#fff!important;border:1px solid #e4dfd0;border-radius:4px;padding:0 8px 11px;width:118px;height:166px;justify-content:flex-end;align-items:center;text-align:center;color:var(--t);font:700 .84rem/1.22 var(--pf);box-shadow:0 16px 30px -18px rgba(6,18,14,.55)}
+.bk .cv::before{content:"";position:absolute;top:0;left:50%;width:17px;height:62px;margin-left:-8.5px;background:linear-gradient(var(--g));clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%)}
+.bk .cv em{font:600 .6rem/1.25 var(--b);font-style:normal;color:#0d1a12;opacity:.72;margin-top:9px}
+@media (max-width:640px){.bk .cv{width:104px;height:148px;font-size:.76rem;padding:0 6px 9px}.bk .cv::before{height:52px}}
