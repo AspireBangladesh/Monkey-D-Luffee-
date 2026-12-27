@@ -1,6 +1,6 @@
 @font-face{font-family:'Hanken Grotesk';src:url(fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Plus Jakarta Sans';src:url(fonts/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
-:root{--bg:#f4f1e8;--card:#fff;--line:#e3dfd3;--text:#0f1813;--mute:#56605a;--acc:#00674b;--d:'Hanken Grotesk','Hind Siliguri',system-ui,sans-serif;--b:'Plus Jakarta Sans','Hind Siliguri','Segoe UI',system-ui,sans-serif}
+:root{--bg:#ffffff;--card:#fff;--line:#d3ddd7;--text:#0f1813;--mute:#56605a;--acc:#00674b;--d:'Hanken Grotesk','Hind Siliguri',system-ui,sans-serif;--b:'Plus Jakarta Sans','Hind Siliguri','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--b);-webkit-font-smoothing:antialiased}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
