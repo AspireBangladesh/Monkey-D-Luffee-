@@ -141,3 +141,5 @@ var P=$('#aspProfiles');if(P){var G=[['','All'],['in','Interns'],['ya','Youth Am
  q.oninput=function(){n=24;draw()};P.onchange=function(e){if(e.target.name==='aspg'){g=e.target.value;n=24;draw()}};mb.onclick=function(){n+=48;draw()};
  fetch('/assets/profiles.json?v=2').then(function(r){return r.json()}).then(function(d){D=d;draw()})}
 })();
+/* the top menu shows Volunteer while that form is open */
+(function(){var a=document.querySelector('.top nav a[href="/committee/"]'),b=document.querySelector('.top nav a[href="/committee/#volunteer"]'),t=document.getElementById('t-volunteer');if(!a||!b||!t)return;function f(){var on=t.getAttribute('aria-selected')==='true';(on?b:a).setAttribute('aria-current','page');(on?a:b).removeAttribute('aria-current');H.innerHTML=on?'Join as a <b>volunteer</b>':h0;L.textContent=on?'Help at trainings, campaigns and aid drives. Fill in this short form. After approval, you get an appointment letter and a credential ID by email.':l0}var H=document.querySelector('.hero h1'),L=document.querySelector('.hero .lead'),h0=H.innerHTML,l0=L.textContent;new MutationObserver(f).observe(t,{attributes:true});f()})();
