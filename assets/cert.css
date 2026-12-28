@@ -82,6 +82,11 @@
 .smp{background:linear-gradient(#fe898f,#6399f3 30%,#1f7df0 60%,#3b1296) 50% 0/5.4% 29% no-repeat,linear-gradient(#cfd4dd,#cfd4dd) 50% 45%/46% .5% no-repeat,linear-gradient(#cfd4dd,#cfd4dd) 50% 50%/36% .5% no-repeat,#fff!important}
 .smp img{position:relative;font-size:0;color:transparent;opacity:1!important;visibility:visible!important}
 
+/* phones: one ready photo of the three certificates in the normal flow, and samples whose height comes from the photo itself. Nothing here depends on new CSS. */
+.fanp{display:none}
+@media (max-width:900px){.hero .fan,.fan{display:none!important}.fanp{display:block;width:100%;max-width:460px;margin:8px auto 0}.fanp img{display:block;width:100%;height:auto;margin:0 auto}
+.smp{container-type:normal;aspect-ratio:auto;height:auto;min-height:0}.smp img{width:100%;height:auto;aspect-ratio:auto;object-fit:fill}.smp b{font-size:11px}.side .smp b{font-size:7.8px}.bigc .smp b{font-size:4.88vw}}
+
 :root{--acc:#c8102e;--rb:linear-gradient(135deg,#e3223b 0%,#c8102e 48%,#a00c25 100%)}
 html body header.top{background:#0a0b0f!important}html body header.top nav a[aria-current]{border-color:#ff5d6c!important}
 html body .hero{background:radial-gradient(640px 420px at 0% 0%,rgba(200,16,46,.15),transparent 70%),radial-gradient(700px 480px at 100% 60%,rgba(31,79,224,.13),transparent 70%),#0a0b0f!important}
