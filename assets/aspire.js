@@ -134,12 +134,38 @@ var rl=$('#rl');if(rl){var fo=$('#fo'),L=JSON.parse($('#rd').textContent),cur,ho
  fo.onsubmit=function(e){e.preventDefault();var p=how()==='pay';err(fo,'trx',p&&v(fo,'trx').length<6?'Please write the TrxID':'');err(fo,'cred',!p&&!v(fo,'cred')?'Please write your credential ID':'');err(fo,'name',v(fo,'name')?'':'Please write your name');err(fo,'email',mailOk(v(fo,'email'))?'':'Please write your email');if(!first(fo))return;
   post(fo,{a:'order',item:cur.id,how:how(),method:v(fo,'method'),trx:v(fo,'trx'),cred:v(fo,'cred'),name:v(fo,'name'),email:v(fo,'email'),website:v(fo,'website')},function(r,m){fo.reset();u2();m.className='msg ok';m.textContent=r.sent?'Sent. Please check your registered email, and the spam folder.':'Thank you. Order '+r.no+' is received. The file comes to your email after we check the payment.'})}}
 
-/* ---------- members ---------- */
-var P=$('#aspProfiles');if(P){var G=[['','All'],['in','Interns'],['ya','Youth Ambassadors'],['cd','Campus Development Units'],['ex','University Executive Committees']],D=[],g='',n=24;
- P.innerHTML='<div class="q"><input type="search" placeholder="Search a name, campus or team" aria-label="Search members"></div><fieldset class="seg" style="margin-top:14px"><legend class="hp">Group</legend>'+G.map(function(x,i){return'<label><input type="radio" name="aspg" value="'+x[0]+'"'+(i?'':' checked')+'><span>'+x[1]+'</span></label>'}).join('')+'</fieldset><p class="cnt" aria-live="polite"></p><ul class="pf"></ul><button type="button" class="btn o" style="cursor:pointer" hidden>Show more</button>';
- var q=$('input[type=search]',P),ul=$('ul',P),mb=$('button',P),draw=function(){var s=q.value.toLowerCase().trim(),R=D.filter(function(x){return(!g||x[2]===g)&&(!s||x.join(' ').toLowerCase().indexOf(s)>=0)});$('.cnt',P).textContent=R.length+(R.length===1?' member':' members');ul.innerHTML=R.slice(0,n).map(function(x){return'<li><b>'+E(x[0])+'</b><span>'+E(x[1])+'</span><span>'+E(x[3])+(x[4]&&x[1].indexOf(x[4])<0?' · '+E(x[4]):'')+'</span></li>'}).join('')||'<li>No member found.</li>';mb.hidden=R.length<=n};
- q.oninput=function(){n=24;draw()};P.onchange=function(e){if(e.target.name==='aspg'){g=e.target.value;n=24;draw()}};mb.onclick=function(){n+=48;draw()};
- fetch('/assets/profiles.json?v=3').then(function(r){return r.json()}).then(function(d){D=d;draw()})}
+/* ---------- members: by cluster, by university, executives, or everyone from A to Z ---------- */
+var P=$('#aspProfiles');if(P){(function(){
+ var V=[['c','Clusters'],['u','Universities'],['e','Executives'],['a','All']],T=['Team Buriganga','Team Turag','Team Shitalakshya','Team Karnaphuli','Team Teesta','Team Rupsha'],
+  RK=['Cluster Lead','Programme Development Lead','Monitoring','President','Vice-President','General Secretary','Assistant General Secretary','Treasurer','Campus Director','Member Secretary','Joint Convener','Lead Youth Ambassador (','Lead Youth Ambassador','Youth Ambassador','Human Resources','Public Relation','Development Executive','Committee Member'],
+  HS='Hajee Mohammad Danesh Science and Technology University (HSTU)',D=[],vw='c',n=30,all=false,
+  rk=function(r){for(var i=0;i<RK.length;i++)if(r.indexOf(RK[i])===0)return i;return RK.length},
+  ord=function(a,b){return rk(a[1])-rk(b[1])||a[0].localeCompare(b[0])},az=function(a,b){return a[0].localeCompare(b[0])},
+  job=function(x){return x[1].replace(/, Team \w+$/,'')},uni=function(x){return x[2]==='ex'?HS:x[3]},
+  num=function(k,w){return k+' '+w+(k===1?'':'s')},
+  by=function(L,f){var o={};L.forEach(function(x){(o[f(x)]=o[f(x)]||[]).push(x)});return o},
+  row=function(x,full){return'<li><b>'+E(x[0])+'</b><span>'+E(job(x))+(full?'<em>'+E(x[2]==='ex'?x[3]:x[3]+(x[4]?', '+x[4]:''))+'</em>':'')+'</span></li>'},
+  list=function(L,full){return'<ul class="ml">'+L.map(function(x){return row(x,full)}).join('')+'</ul>'},
+  fold=function(t,s,h,c){return'<details class="'+c+'"><summary><span><b>'+E(t)+'</b>'+(s?'<small>'+E(s)+'</small>':'')+'</span></summary><div>'+h+'</div></details>'},
+  unis=function(L){var o=by(L,uni);return Object.keys(o).sort(function(a,b){return a.localeCompare(b)}).map(function(k){return[k,o[k].sort(ord)]})};
+ P.innerHTML='<div class="q"><input type="search" placeholder="Search a name or university" aria-label="Search members"></div><fieldset class="mv"><legend class="hp">Show members by</legend>'+V.map(function(x,i){return'<label><input type="radio" name="aspv" value="'+x[0]+'"'+(i?'':' checked')+'><span>'+x[1]+'</span></label>'}).join('')+'</fieldset><div class="mf"><select data-g aria-label="Position"><option value="">All positions</option><option value="in">Cluster leaders</option><option value="ya">Youth Ambassadors</option><option value="cd">Campus Development Units</option></select><select data-t aria-label="Cluster"><option value="">All clusters</option>'+T.map(function(t){return'<option>'+t+'</option>'}).join('')+'</select></div><p class="cnt" aria-live="polite"></p><div class="mb"></div><button type="button" class="btn o mm" hidden>Show more</button>';
+ var q=$('input[type=search]',P),B=$('.mb',P),mb=$('.mm',P),gs=$('[data-g]',P),ts=$('[data-t]',P),draw=function(){
+  var s=q.value.toLowerCase().trim(),g=gs.value,t=vw==='u'||vw==='a'?ts.value:'',h='',c='',more=0,
+   L=D.filter(function(x){return vw==='e'&&!s?x[2]==='ex':(!g||x[2]===g)&&(!t||x[4]===t)});
+  P.dataset.v=s?'s':vw;
+  if(s){L=D.filter(function(x){var y=(x.join(' ')+' '+uni(x)).toLowerCase();return s.split(/\s+/).every(function(w){return y.indexOf(w)>=0})}).sort(az);c=num(L.length,'member')+' found';h=L.length?list(L.slice(0,n),1):'<p class="mn">No member found. Please check the spelling.</p>';more=L.length>n}
+  else if(vw==='c'){L=L.filter(function(x){return x[2]!=='ex'});c=num(L.length,'member')+' in '+T.length+' clusters';h=T.map(function(k){var M=L.filter(function(x){return x[4]===k}),I=M.filter(function(x){return x[2]==='in'}).sort(ord),U=unis(M.filter(function(x){return x[2]!=='in'}));if(!M.length)return'';
+    return fold(k,(U.length?(U.length===1?'1 university':U.length+' universities')+', ':'')+num(M.length,'member'),(I.length?'<h4>Cluster leaders</h4>'+list(I,0):'')+(U.length?'<h4>Universities</h4>'+U.map(function(u){return fold(u[0],num(u[1].length,'member'),list(u[1],0),'m2')}).join(''):''),'m1')}).join('')}
+  else if(vw==='u'){var U=unis(L);c=num(L.length,'member')+' by university';more=!all&&U.length>12;h=(more?U.slice(0,12):U).map(function(u){return fold(u[0],num(u[1].length,'member'),list(u[1],0),'m1')}).join('')}
+  else if(vw==='e'){c=num(L.length,'executive');var o=by(L,function(x){return x[3]});h=Object.keys(o).map(function(k){var w=by(o[k].sort(ord),function(x){return x[4]||''});return'<h3 class="mh">'+E(k)+'</h3>'+Object.keys(w).sort().map(function(z){return'<h4>'+E(z||'Leadership')+'</h4>'+list(w[z],0)}).join('')}).join('')}
+  else{L=L.slice().sort(az);c=num(L.length,'member')+', A to Z';var a='';L.slice(0,n).forEach(function(x){var i=x[0].charAt(0).toUpperCase();if(i!==a){h+=(a?'</ul>':'')+'<h4>'+E(i)+'</h4><ul class="ml">';a=i}h+=row(x,1)});h+=a?'</ul>':'';more=L.length>n}
+  $('.cnt',P).textContent=c;B.innerHTML=h||'<p class="mn">No member found.</p>';mb.hidden=!more;mb.textContent=vw==='u'&&!s?'Show all universities':'Show more'},
+  redo=function(){n=30;all=false;draw()};
+ q.oninput=redo;P.onchange=function(e){if(e.target.name==='aspv'){vw=e.target.value;q.value=''}if(e.target!==q)redo()};mb.onclick=function(){n+=30;all=true;draw()};
+ /* one group is open at a time, so the page stays short */
+ B.addEventListener('toggle',function(e){var d=e.target;if(!d.open)return;[].forEach.call(d.parentNode.children,function(x){if(x!==d&&x.open)x.open=false});var y=d.getBoundingClientRect().top,H=$('.top').offsetHeight+12;if(y<H)scrollTo(0,scrollY+y-H)},true);
+ fetch('/assets/profiles.json?v=3').then(function(r){return r.json()}).then(function(d){D=d;draw()}).catch(function(){B.innerHTML='<p class="mn">The list could not open. Please load the page again.</p>'});
+})()}
 })();
 /* the top menu shows Volunteer while that form is open */
 (function(){var a=document.querySelector('.top nav a[href="/committee/"]'),b=document.querySelector('.top nav a[href="/committee/#volunteer"]'),t=document.getElementById('t-volunteer');if(!a||!b||!t)return;function f(){var on=t.getAttribute('aria-selected')==='true';(on?b:a).setAttribute('aria-current','page');(on?a:b).removeAttribute('aria-current');H.innerHTML=on?'Join as a <b>volunteer</b>':h0;L.textContent=on?'Help at trainings, campaigns and aid drives. Fill in this short form. After approval, you get an appointment letter and a credential ID by email.':l0}var H=document.querySelector('.hero h1'),L=document.querySelector('.hero .lead'),h0=H.innerHTML,l0=L.textContent;new MutationObserver(f).observe(t,{attributes:true});f()})();
