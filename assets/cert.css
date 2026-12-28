@@ -78,6 +78,10 @@
 .fan .rb,.fan .rb:nth-child(2){position:absolute;top:0;width:44%;max-width:none;min-width:0;margin:0}.fan .rb:nth-child(2){left:28%;z-index:3}.fan .rb:nth-child(1){left:7%;top:7%;width:39%;transform:rotate(-8deg);z-index:1}.fan .rb:nth-child(3){left:auto;right:7%;top:7%;width:39%;transform:rotate(8deg);z-index:2}
 .fan .rb:nth-child(1):hover{transform:rotate(-10deg)}.fan .rb:nth-child(2):hover{transform:translateY(-5px)}.fan .rb:nth-child(3):hover{transform:rotate(10deg)}.fan .smp{min-width:0;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}.hero .tx{padding-bottom:8px}}
 
+/* a drawn certificate stands behind each photo, so the place is never blank while a photo loads */
+.smp{background:linear-gradient(#fe898f,#6399f3 30%,#1f7df0 60%,#3b1296) 50% 0/5.4% 29% no-repeat,linear-gradient(#cfd4dd,#cfd4dd) 50% 45%/46% .5% no-repeat,linear-gradient(#cfd4dd,#cfd4dd) 50% 50%/36% .5% no-repeat,#fff!important}
+.smp img{position:relative;font-size:0;color:transparent;opacity:1!important;visibility:visible!important}
+
 :root{--acc:#c8102e;--rb:linear-gradient(135deg,#e3223b 0%,#c8102e 48%,#a00c25 100%)}
 html body header.top{background:#0a0b0f!important}html body header.top nav a[aria-current]{border-color:#ff5d6c!important}
 html body .hero{background:radial-gradient(640px 420px at 0% 0%,rgba(200,16,46,.15),transparent 70%),radial-gradient(700px 480px at 100% 60%,rgba(31,79,224,.13),transparent 70%),#0a0b0f!important}
