@@ -15,10 +15,10 @@ function first(f){var b=$('.bad input,.bad textarea,.bad select',f);if(b)b.focus
 function busy(b,on,t){if(on){b.dataset.t=b.textContent;b.textContent=t||'Please wait…'}else b.textContent=b.dataset.t||b.textContent;b.disabled=on}
 function post(f,d,then){var b=$('.go',f),m=$('.msg',f);m.textContent='';m.className='msg no';busy(b,true);send(d).then(function(r){busy(b,false);if(r.ok)then(r,m);else m.textContent=r.msg})}
 document.addEventListener('input',function(e){var l=e.target.closest&&e.target.closest('.fd.bad');if(l&&l.dataset.f&&e.target.form)err(e.target.form,l.dataset.f,'')});
-/* tabs, with a link for each one: #track, #again, #members */
+/* tabs, with a link for each one: #track, #again */
 var tabs=$$('[role=tab]');function tab(id,jump){if(!$('#p-'+id))return;tabs.forEach(function(b){var on=b.id==='t-'+id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+b.id.slice(2)).hidden=!on});if(jump){history.replaceState(null,'','#'+id);var y=$('.tabs').getBoundingClientRect().top+scrollY-62;if(scrollY>y)scrollTo(0,y)}}
 if(tabs.length){tabs.forEach(function(b,i){b.onclick=function(){tab(b.id.slice(2),1)};b.onkeydown=function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();n.click()}}});
- var fromHash=function(){var h=location.hash.slice(1);tab(h==='profiles'?'members':h)};fromHash();addEventListener('hashchange',fromHash)}
+ var fromHash=function(){var h=location.hash.slice(1);if(h==='profiles'||h==='members')return location.replace('/members/');tab(h)};fromHash();addEventListener('hashchange',fromHash)}
 $$('.rb').forEach(function(b){b.onclick=function(){if(!$('#fr')){location.href='/certificates/#'+b.dataset.pick;return}pickType(b.dataset.pick)}});var pickType=function(){};
 
 /* ---------- request ---------- */
@@ -134,37 +134,47 @@ var rl=$('#rl');if(rl){var fo=$('#fo'),L=JSON.parse($('#rd').textContent),cur,ho
  fo.onsubmit=function(e){e.preventDefault();var p=how()==='pay';err(fo,'trx',p&&v(fo,'trx').length<6?'Please write the TrxID':'');err(fo,'cred',!p&&!v(fo,'cred')?'Please write your credential ID':'');err(fo,'name',v(fo,'name')?'':'Please write your name');err(fo,'email',mailOk(v(fo,'email'))?'':'Please write your email');if(!first(fo))return;
   post(fo,{a:'order',item:cur.id,how:how(),method:v(fo,'method'),trx:v(fo,'trx'),cred:v(fo,'cred'),name:v(fo,'name'),email:v(fo,'email'),website:v(fo,'website')},function(r,m){fo.reset();u2();m.className='msg ok';m.textContent=r.sent?'Sent. Please check your registered email, and the spam folder.':'Thank you. Order '+r.no+' is received. The file comes to your email after we check the payment.'})}}
 
-/* ---------- members: by cluster, by university, executives, or everyone from A to Z ---------- */
+/* ---------- members page: search by name, or open a cluster, a university, the executives or A to Z ---------- */
 var P=$('#aspProfiles');if(P){(function(){
- var V=[['c','Clusters'],['u','Universities'],['e','Executives'],['a','All']],T=['Team Buriganga','Team Turag','Team Shitalakshya','Team Karnaphuli','Team Teesta','Team Rupsha'],
+ var V=[['c','Clusters','clusters'],['u','Universities','universities'],['e','Executives','executives'],['a','A to Z','a-to-z']],T=['Team Buriganga','Team Turag','Team Shitalakshya','Team Karnaphuli','Team Teesta','Team Rupsha'],
   RK=['Cluster Lead','Programme Development Lead','Monitoring','President','Vice-President','General Secretary','Assistant General Secretary','Treasurer','Campus Director','Member Secretary','Joint Convener','Lead Youth Ambassador (','Lead Youth Ambassador','Youth Ambassador','Human Resources','Public Relation','Development Executive','Committee Member'],
-  HS='Hajee Mohammad Danesh Science and Technology University (HSTU)',D=[],vw='c',n=30,all=false,
+  HS='Hajee Mohammad Danesh Science and Technology University (HSTU)',D=[],vw='c',at='',n=30,all=false,quiet=false,
   rk=function(r){for(var i=0;i<RK.length;i++)if(r.indexOf(RK[i])===0)return i;return RK.length},
   ord=function(a,b){return rk(a[1])-rk(b[1])||a[0].localeCompare(b[0])},az=function(a,b){return a[0].localeCompare(b[0])},
   job=function(x){return x[1].replace(/, Team \w+$/,'')},uni=function(x){return x[2]==='ex'?HS:x[3]},
-  num=function(k,w){return k+' '+w+(k===1?'':'s')},
+  slug=function(t){var m=/\(([A-Z]{2,})\)$/.exec(t);return(m&&m[1]!=='NU'?m[1]:t.replace(/\(.*?\)/g,'')).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')},
+  vs=function(){return V.filter(function(x){return x[0]===vw})[0][2]},
   by=function(L,f){var o={};L.forEach(function(x){(o[f(x)]=o[f(x)]||[]).push(x)});return o},
   row=function(x,full){return'<li><b>'+E(x[0])+'</b><span>'+E(job(x))+(full?'<em>'+E(x[2]==='ex'?x[3]:x[3]+(x[4]?', '+x[4]:''))+'</em>':'')+'</span></li>'},
   list=function(L,full){return'<ul class="ml">'+L.map(function(x){return row(x,full)}).join('')+'</ul>'},
-  fold=function(t,s,h,c){return'<details class="'+c+'"><summary><span><b>'+E(t)+'</b>'+(s?'<small>'+E(s)+'</small>':'')+'</span></summary><div>'+h+'</div></details>'},
-  unis=function(L){var o=by(L,uni);return Object.keys(o).sort(function(a,b){return a.localeCompare(b)}).map(function(k){return[k,o[k].sort(ord)]})};
- P.innerHTML='<div class="q"><input type="search" placeholder="Search a name or university" aria-label="Search members"></div><fieldset class="mv"><legend class="hp">Show members by</legend>'+V.map(function(x,i){return'<label><input type="radio" name="aspv" value="'+x[0]+'"'+(i?'':' checked')+'><span>'+x[1]+'</span></label>'}).join('')+'</fieldset><div class="mf"><select data-g aria-label="Position"><option value="">All positions</option><option value="in">Cluster leaders</option><option value="ya">Youth Ambassadors</option><option value="cd">Campus Development Units</option></select><select data-t aria-label="Cluster"><option value="">All clusters</option>'+T.map(function(t){return'<option>'+t+'</option>'}).join('')+'</select></div><p class="cnt" aria-live="polite"></p><div class="mb"></div><button type="button" class="btn o mm" hidden>Show more</button>';
- var q=$('input[type=search]',P),B=$('.mb',P),mb=$('.mm',P),gs=$('[data-g]',P),ts=$('[data-t]',P),draw=function(){
-  var s=q.value.toLowerCase().trim(),g=gs.value,t=vw==='u'||vw==='a'?ts.value:'',h='',c='',more=0,
-   L=D.filter(function(x){return vw==='e'&&!s?x[2]==='ex':(!g||x[2]===g)&&(!t||x[4]===t)});
-  P.dataset.v=s?'s':vw;
-  if(s){L=D.filter(function(x){var y=(x.join(' ')+' '+uni(x)).toLowerCase();return s.split(/\s+/).every(function(w){return y.indexOf(w)>=0})}).sort(az);c=num(L.length,'member')+' found';h=L.length?list(L.slice(0,n),1):'<p class="mn">No member found. Please check the spelling.</p>';more=L.length>n}
-  else if(vw==='c'){L=L.filter(function(x){return x[2]!=='ex'});c=num(L.length,'member')+' in '+T.length+' clusters';h=T.map(function(k){var M=L.filter(function(x){return x[4]===k}),I=M.filter(function(x){return x[2]==='in'}).sort(ord),U=unis(M.filter(function(x){return x[2]!=='in'}));if(!M.length)return'';
-    return fold(k,(U.length?(U.length===1?'1 university':U.length+' universities')+', ':'')+num(M.length,'member'),(I.length?'<h4>Cluster leaders</h4>'+list(I,0):'')+(U.length?'<h4>Universities</h4>'+U.map(function(u){return fold(u[0],num(u[1].length,'member'),list(u[1],0),'m2')}).join(''):''),'m1')}).join('')}
-  else if(vw==='u'){var U=unis(L);c=num(L.length,'member')+' by university';more=!all&&U.length>12;h=(more?U.slice(0,12):U).map(function(u){return fold(u[0],num(u[1].length,'member'),list(u[1],0),'m1')}).join('')}
-  else if(vw==='e'){c=num(L.length,'executive');var o=by(L,function(x){return x[3]});h=Object.keys(o).map(function(k){var w=by(o[k].sort(ord),function(x){return x[4]||''});return'<h3 class="mh">'+E(k)+'</h3>'+Object.keys(w).sort().map(function(z){return'<h4>'+E(z||'Leadership')+'</h4>'+list(w[z],0)}).join('')}).join('')}
-  else{L=L.slice().sort(az);c=num(L.length,'member')+', A to Z';var a='';L.slice(0,n).forEach(function(x){var i=x[0].charAt(0).toUpperCase();if(i!==a){h+=(a?'</ul>':'')+'<h4>'+E(i)+'</h4><ul class="ml">';a=i}h+=row(x,1)});h+=a?'</ul>':'';more=L.length>n}
-  $('.cnt',P).textContent=c;B.innerHTML=h||'<p class="mn">No member found.</p>';mb.hidden=!more;mb.textContent=vw==='u'&&!s?'Show all universities':'Show more'},
-  redo=function(){n=30;all=false;draw()};
- q.oninput=redo;P.onchange=function(e){if(e.target.name==='aspv'){vw=e.target.value;q.value=''}if(e.target!==q)redo()};mb.onclick=function(){n+=30;all=true;draw()};
- /* one group is open at a time, so the page stays short */
- B.addEventListener('toggle',function(e){var d=e.target;if(!d.open)return;[].forEach.call(d.parentNode.children,function(x){if(x!==d&&x.open)x.open=false});var y=d.getBoundingClientRect().top,H=$('.top').offsetHeight+12;if(y<H)scrollTo(0,scrollY+y-H)},true);
- fetch('/assets/profiles.json?v=3').then(function(r){return r.json()}).then(function(d){D=d;draw()}).catch(function(){B.innerHTML='<p class="mn">The list could not open. Please load the page again.</p>'});
+  fold=function(t,s,h,c){var k=slug(t);return'<details class="'+c+'" data-k="'+k+'"><summary><span><b>'+E(t)+'</b>'+(s?'<small>'+E(s)+'</small>':'')+'</span></summary><div>'+h+'<button type="button" class="shr" data-h="'+k+'">Share this list</button></div></details>'},
+  unis=function(L){var o=by(L,uni);return Object.keys(o).sort(function(a,b){return a.localeCompare(b)}).map(function(k){return[k,o[k].sort(ord)]})},
+  cl=function(t){return String(t).toLowerCase().replace(/[.'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()},
+  /* how many letters are different, so a name with another spelling is still found */
+  far=function(a,b){var p=[],i,j,c,d;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]},
+  find=function(s){var W=cl(s).split(' '),A=D.filter(function(x){return W.every(function(w){return x.y.indexOf(w)>=0})});if(A.length){var f=function(x){var m=cl(x[0]);return m.indexOf(cl(s))===0?0:W.every(function(w){return m.indexOf(w)>=0})?1:2};return[A.sort(function(a,b){return f(a)-f(b)||az(a,b)}),1]}
+   return[D.map(function(x){var N=cl(x[0]).split(' '),z=0,K=W.filter(function(w){return!/^(md|mohammad|mohammed|muhammad|mst|most|mosammat)$/.test(w)});if(!K.length)return[9,x];K.forEach(function(w){var d=9;N.forEach(function(m){d=Math.min(d,far(w,m),m.length>w.length?far(w,m.slice(0,w.length)):9)});z+=d>(w.length>5?2:w.length>3?1:0)?9:d});return[z,x]}).filter(function(x){return x[0]<9}).sort(function(a,b){return a[0]-b[0]||az(a[1],b[1])}).map(function(x){return x[1]}).slice(0,10),0]};
+ P.innerHTML='<fieldset class="mv"><legend class="hp">Show members by</legend>'+V.map(function(x,i){return'<label><input type="radio" name="aspv" value="'+x[0]+'"'+(i?'':' checked')+'><span>'+x[1]+'</span></label>'}).join('')+'</fieldset><p class="cnt" aria-live="polite"></p><div class="mb"></div><button type="button" class="btn o mm" hidden>Show more</button><div class="ms"><button type="button" class="btn o shr" data-h="">Share this page</button><p>Your name is not here? <a href="/contact/">Write to us</a> with your name, university and position.</p></div>';
+ var q=$('#mq'),B=$('.mb',P),mb=$('.mm',P),draw=function(){
+  var s=q.value.trim(),h='',c='',more=0,L=D;P.dataset.v=s?'s':vw;$('.ms .shr',P).hidden=!!s;$('#mx').hidden=!q.value;
+  if(s){var R=find(s);L=R[0];c=L.length?(R[1]?'Results for “'+s+'”':'We did not find “'+s+'”. Is it one of these?'):'';h=L.length?list(L.slice(0,n),1):'<p class="mn">No member found for “'+E(s)+'”. Try only one part of the name.</p>';more=L.length>n}
+  else if(vw==='c')h=T.map(function(k){var M=L.filter(function(x){return x[2]!=='ex'&&x[4]===k}),I=M.filter(function(x){return x[2]==='in'}).sort(ord),l=I.filter(function(x){return x[1].indexOf('Cluster Lead')===0})[0];return M.length?fold(k,l?'Cluster Lead: '+l[0]:'',(I.length?'<h4>Cluster leaders</h4>'+list(I,0):'')+'<h4>Universities</h4>'+unis(M.filter(function(x){return x[2]!=='in'})).map(function(u){return fold(u[0],'',list(u[1],0),'m2')}).join(''),'m1'):''}).join('');
+  else if(vw==='u'){var U=unis(L);more=!all&&U.length>12;h=(more?U.slice(0,12):U).map(function(u){return fold(u[0],'',list(u[1],0),'m1')}).join('')}
+  else if(vw==='e'){var o=by(L.filter(function(x){return x[2]==='ex'}),function(x){return x[3]});h=Object.keys(o).map(function(k){var w=by(o[k].sort(ord),function(x){return x[4]||''});return'<h3 class="mh">'+E(k)+'</h3>'+Object.keys(w).sort().map(function(z){return'<h4>'+E(z||'Leadership')+'</h4>'+list(w[z],0)}).join('')}).join('')}
+  else{L=L.slice().sort(az);if(at)L=L.filter(function(x){return x[0].charAt(0).toUpperCase()===at});h='<div class="ab" role="group" aria-label="First letter"><button type="button" data-l="" aria-pressed="'+!at+'">All</button>'+Object.keys(by(D,function(x){return x[0].charAt(0).toUpperCase()})).sort().map(function(i){return'<button type="button" data-l="'+i+'" aria-pressed="'+(i===at)+'">'+i+'</button>'}).join('')+'</div>'+list(L.slice(0,n),1);more=L.length>n}
+  $('.cnt',P).textContent=c;$('.cnt',P).hidden=!c;B.innerHTML=h;mb.hidden=!more;mb.textContent=vw==='u'&&!s?'Show all universities':'Show more'},
+  go=function(v){vw=v;n=30;all=false;at='';$('[value='+v+']',P).checked=true},
+  link=function(h){history.replaceState(null,'',location.pathname+(h?'#'+h:''))},
+  hash=function(){var h=decodeURIComponent(location.hash.slice(1)).toLowerCase(),f=V.filter(function(x){return x[2]===h})[0],y;if(!h)return draw();q.value='';if(f){go(f[0]);draw();y=P}else{var t=T.some(function(k){return slug(k)===h});go(t?'c':'u');all=true;draw();y=$$('.m1',B).filter(function(d){return d.dataset.k===h})[0];if(y){quiet=true;y.open=true}else{go('c');draw()}}if(y)setTimeout(function(){scrollTo(0,y.getBoundingClientRect().top+scrollY-$('.top').offsetHeight-14)},60)};
+ q.oninput=function(){n=30;draw();var t=P.getBoundingClientRect().top;if(q.value&&t>innerHeight*.75)scrollBy({top:t-innerHeight*.5,behavior:'smooth'})};$('#fm').onsubmit=function(e){e.preventDefault();q.blur();scrollTo({top:P.getBoundingClientRect().top+scrollY-$('.top').offsetHeight-14,behavior:'smooth'})};$('#mx').onclick=function(){q.value='';draw();q.focus()};
+ P.onchange=function(e){if(e.target.name!=='aspv')return;q.value='';go(e.target.value);draw();link(vs())};mb.onclick=function(){n+=30;all=true;draw()};
+ P.addEventListener('click',function(e){var l=e.target.closest('[data-l]'),b=e.target.closest('.shr');if(l){at=l.dataset.l;n=30;draw();$('[data-l="'+at+'"]',B).focus();return}if(!b)return;
+  var h=b.dataset.h||(vw==='c'?'':vs()),u=location.origin+'/members/'+(h?'#'+h:''),w=b.textContent,say=function(t){b.textContent=t;setTimeout(function(){b.textContent=w},1800)},copy=function(){if(!navigator.clipboard)return say(u);navigator.clipboard.writeText(u).then(function(){say('Link copied')},function(){say(u)})};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:'Aspire Bangladesh members',url:u}).catch(function(x){if(x.name!=='AbortError')copy()});else copy()});
+ /* one group is open at a time, and the address follows it, so the link can be shared */
+ B.addEventListener('toggle',function(e){var d=e.target,sub=d.className==='m2';if(!d.open){if(!sub&&!$('.m1[open]',B)&&!q.value)link(vs());return}[].forEach.call(d.parentNode.children,function(x){if(x!==d&&x.open)x.open=false});if(!sub)link(d.dataset.k);if(quiet){quiet=false;return}var y=d.getBoundingClientRect().top,H=$('.top').offsetHeight+12;if(y<H)scrollTo(0,scrollY+y-H)},true);
+ addEventListener('hashchange',hash);
+ fetch('/assets/profiles.json?v=3').then(function(r){return r.json()}).then(function(d){D=d;D.forEach(function(x){x.y=cl(x[0]+' '+x[1]+' '+x[3]+' '+x[4]+' '+uni(x))});hash()}).catch(function(){B.innerHTML='<p class="mn">The list could not open. Please load the page again.</p>'});
 })()}
 })();
 /* the top menu shows Volunteer while that form is open */
