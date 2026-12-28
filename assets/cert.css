@@ -73,6 +73,10 @@
 /* sample photos never leave an empty space, also on older phones */
 .smp img{height:auto;aspect-ratio:720/1018;object-fit:cover}.smp b{font-size:11px;font-size:5.2cqw}@supports not (aspect-ratio:1){.smp img{height:auto}}
 .fan .rb,.fan .smp{min-width:120px}
+/* phones: three certificates close together, one on the other, all inside the screen */
+@media (max-width:900px){.fan{position:relative;display:block;height:auto;width:100%;max-width:440px;margin:6px auto 0;padding:0 0 26px;overflow:visible}.fan:before{content:"";display:block;padding-top:68%}
+.fan .rb,.fan .rb:nth-child(2){position:absolute;top:0;width:44%;max-width:none;min-width:0;margin:0}.fan .rb:nth-child(2){left:28%;z-index:3}.fan .rb:nth-child(1){left:7%;top:7%;width:39%;transform:rotate(-8deg);z-index:1}.fan .rb:nth-child(3){left:auto;right:7%;top:7%;width:39%;transform:rotate(8deg);z-index:2}
+.fan .rb:nth-child(1):hover{transform:rotate(-10deg)}.fan .rb:nth-child(2):hover{transform:translateY(-5px)}.fan .rb:nth-child(3):hover{transform:rotate(10deg)}.fan .smp{min-width:0;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}.hero .tx{padding-bottom:8px}}
 
 :root{--acc:#c8102e;--rb:linear-gradient(135deg,#e3223b 0%,#c8102e 48%,#a00c25 100%)}
 html body header.top{background:#0a0b0f!important}html body header.top nav a[aria-current]{border-color:#ff5d6c!important}
