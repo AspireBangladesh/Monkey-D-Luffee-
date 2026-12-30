@@ -3,7 +3,7 @@
 (function(){var API='https://script.google.com/macros/s/AKfycby3Fxihpl784_6T_6DekxXIc7b35O-P1FTzAUpHE4ZF0GXxDFAORQiJo6cm-1iQoo5U/exec',K='aspPeople',live;
  function kept(){try{var o=JSON.parse(localStorage.getItem(K));return o&&o.v===4&&Date.now()-o.t<6048e5&&o.L.length>50?o.L:null}catch(e){return null}}
  function ask(){return live||(live=fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:'{"a":"people"}'}).then(function(r){return r.json()}).then(function(r){if(!r.ok||!Array.isArray(r.list)||r.list.length<50)throw 0;try{localStorage.setItem(K,JSON.stringify({v:4,t:Date.now(),L:r.list}))}catch(e){}return r.list}).catch(function(){live=null;return null}))}
- window.aspPeople=function(f){var k=kept(),last='',give=function(L,on){var s=JSON.stringify(L);if(s!==last){last=s;f(L,on)}},first=k?Promise.resolve(k):fetch('/assets/profiles.json?v=4').then(function(r){return r.json()}).catch(function(){return null});
+ window.aspPeople=function(f){var k=kept(),last='',give=function(L,on){var s=JSON.stringify(L);if(s!==last){last=s;f(L,on)}else if(on)f(null,true)},first=k?Promise.resolve(k):fetch('/assets/profiles.json?v=4').then(function(r){return r.json()}).catch(function(){return null});
   first.then(function(L){if(L)give(L,false);return ask().then(function(N){if(N)give(N,true);else if(!L)f(null)})})};
  /* home page: University Committees */
  var U=document.getElementById('ucBtn'),P=document.getElementById('hstuPanel'),B=document.getElementById('hstuBtn');if(!U||!P||!B)return;

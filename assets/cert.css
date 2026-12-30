@@ -123,3 +123,5 @@ html body .bk:nth-child(3n+3) .cv{background:radial-gradient(150px 130px at 100%
 .m1{background:#fff;border:1px solid var(--line);border-radius:16px;margin:10px 0}.m1>summary{padding:12px 18px}.m1>div{padding:0 18px 14px}.m1[open]>summary b{color:var(--acc)}.m2{border-top:1px solid var(--line)}.m2>summary{padding:9px 0}.m2>summary b{font-weight:600;font-size:.97rem}.m2>div{padding:0 0 10px 14px;margin:0 0 10px;border-left:2px solid var(--acc)}
 .ml{list-style:none;margin:0;padding:0}.ml li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2px 18px;margin:0;padding:9px 0;border-top:1px solid var(--line)}.ml li:first-child{border-top:0}.ml b{font-weight:600}.ml span{color:var(--mute);font-size:.92rem;line-height:1.45}.ml em{display:block;font-style:normal;font-size:.88rem}.mm{cursor:pointer;margin-top:14px;font:inherit;font-weight:700}.mn{margin:16px 0}
 @media(max-width:640px){.mv{grid-template-columns:1fr 1.3fr 1.25fr .8fr}.mv span{font-size:.84rem;padding:11px 0}.ml li{grid-template-columns:1fr}.m1>summary{padding:11px 15px}.m1>div{padding:0 15px 12px}.mm{width:100%}}
+
+.ms .lv{flex:1 0 100%;color:var(--mute);font-size:.88rem}
