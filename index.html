@@ -2167,8 +2167,8 @@ a,button,[role="button"],label,summary,.xm-d,.xm-lv{cursor:pointer}
 .x-don-pick span{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s;color:var(--text)}
 .x-don-pick img{grid-row:1/3;width:52px;height:52px;object-fit:cover;border-radius:10px;background:#e8e9eb}
 .x-don-pick b{font-size:.92rem;font-weight:700;align-self:end}
-.x-don-pick small{font-size:.76rem;color:var(--mute);align-self:start}
-.x-don-pick input:checked+span{border-color:#e8672f;box-shadow:0 0 0 1px #e8672f}
+.x-don-pick small{font-size:.74rem;white-space:nowrap;letter-spacing:-.01em;color:var(--mute);align-self:start}
+.x-don-pick input:checked+span{border-color:#e0243c;box-shadow:0 0 0 1px #e0243c}
 .x-don-pick input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 @media (max-width:380px){.x-don-pick{grid-template-columns:1fr}}
 </style>
@@ -3019,7 +3019,7 @@ ASP_DONE(f,f.querySelector('.x-sent'),'Partnership proposal: '+t+' ('+o+')',n+',
   <ol class="x-enr-steps">
    <li><b>Send Money, any amount</b><span class="x-enr-pay"><button type="button" class="x-copy" data-copy="01731902735"><em>bKash</em>01731902735<small>Copy</small></button><button type="button" class="x-copy" data-copy="01521114170"><em>Nagad</em>01521114170<small>Copy</small></button></span></li>
    <li><b>Use the reference DN_YourName</b><span>For example, DN_Rahim. Keep your Transaction ID (TrxID).</span></li>
-   <li><b>Get your thank-you card</b><span>Enter your TrxID and name, pick a Social Welfare or Ramadan card and download it.</span></li>
+   <li><b>Get your thank-you card</b><span>Enter your TrxID and name, pick a Ramadan, Dua, Sabr or Tawakkul card and download it.</span></li>
   </ol>
  </div>
  <form class="x-don-f" novalidate>
@@ -3027,7 +3027,7 @@ ASP_DONE(f,f.querySelector('.x-sent'),'Partnership proposal: '+t+' ('+o+')',n+',
   <fieldset><legend>Sent with</legend><label class="x-don-r"><input type="radio" name="m" value="bKash" checked><span>bKash</span></label><label class="x-don-r"><input type="radio" name="m" value="Nagad"><span>Nagad</span></label></fieldset>
   <label>bKash or Nagad Transaction ID (TrxID)<input name="x" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="For example, 9KL4M2NQ7P"></label>
   <label>Your name<input name="n" type="text" maxlength="40" autocomplete="name" placeholder="For example, Rahim Uddin" required></label>
-  <fieldset class="x-don-pick"><legend>Choose your card</legend><label><input type="radio" name="t" value="sw-kids" checked><span><img data-k="kids" alt=""><b>Children</b><small>Social Welfare</small></span></label><label><input type="radio" name="t" value="sw-food"><span><img data-k="food" alt=""><b>Food pack</b><small>Social Welfare</small></span></label><label><input type="radio" name="t" value="rm-prayer"><span><img data-k="prayer" alt=""><b>Prayer</b><small>Ramadan</small></span></label><label><input type="radio" name="t" value="rm-food"><span><img data-k="food" alt=""><b>Iftar</b><small>Ramadan</small></span></label></fieldset>
+  <fieldset class="x-don-pick"><legend>Choose your card</legend><label><input type="radio" name="t" value="ramadan" checked><span><img src="/assets/img/f3fdfaf5cf.webp" width="52" height="52" loading="lazy" alt=""><b>Ramadan</b><small>Quran 2:185</small></span></label><label><input type="radio" name="t" value="dua"><span><img src="/assets/img/e0fb1661c0.webp" width="52" height="52" loading="lazy" alt=""><b>Dua</b><small>Quran 40:60</small></span></label><label><input type="radio" name="t" value="sabr"><span><img src="/assets/img/1b4b899032.webp" width="52" height="52" loading="lazy" alt=""><b>Sabr</b><small>Quran 94:6</small></span></label><label><input type="radio" name="t" value="tawakkul"><span><img src="/assets/img/9471bb4375.webp" width="52" height="52" loading="lazy" alt=""><b>Tawakkul</b><small>Quran 65:3</small></span></label></fieldset>
   <label class="x-don-ok"><input type="checkbox" name="ok" required><span>I have completed my donation.</span></label>
   <p class="x-don-err" role="alert" hidden></p>
   <button class="btn" type="submit">Get my thank-you card</button>
@@ -4248,82 +4248,57 @@ f.addEventListener('submit',function(e){e.preventDefault();var E=f.elements,g=fu
 })();</script><dialog class="x-dcd" id="xDonCard" aria-labelledby="xDonT">
  <div class="x-dcd-in">
   <div class="x-dcd-h"><b id="xDonT">Thank you for your donation</b><button type="button" class="x-dcd-x" aria-label="Close">&times;</button></div>
-  <canvas width="1080" height="1350" role="img" aria-label="Your donation thank-you card"></canvas>
+  <canvas width="2160" height="2700" role="img" aria-label="Your donation thank-you card"></canvas>
   <div class="x-dcd-a"><button type="button" class="btn" data-a="dl">Download card</button><button type="button" class="btn o" data-a="sh" hidden>Share</button></div>
   <p class="x-dcd-n">This card thanks you for your gift. For an official receipt, email aspirebd.123@gmail.com with your TrxID.</p>
  </div>
-</dialog><script>window.ASP_IMG={kids:"/assets/img/de2157853c.webp",food:"/assets/img/1c3d400f6b.webp",prayer:"/assets/img/733613f600.webp",wall:"/assets/img/70df85c9c8.webp"};</script><script>(function(){
+</dialog><script>window.ASP_IMG={iftar2:"/assets/img/205ca58ab6.webp",p_dua:"/assets/img/bbcf3f222e.webp",p_sabr:"/assets/img/ee1daf9d68.webp",p_tawak:"/assets/img/f2f06ba383.webp"};</script><script>(function(){
 var D=document.getElementById('xDonCard'),C=D.querySelector('canvas'),X=C.getContext('2d'),cur=null;
-var OR='#e8672f',INK='#202121',MUTE='#696d74',BG='#e8e9eb';
-var TALL='"Bernound Rough","Hanken Grotesk","Hind Siliguri",sans-serif',JP='"Jpal 10","Plus Jakarta Sans","Hind Siliguri",sans-serif',NUM='"Hanken Grotesk","Plus Jakarta Sans",sans-serif';
-var IMG={};function img(k,src){return new Promise(function(r){var i=new Image();i.onload=function(){IMG[k]=i;r()};i.onerror=function(){r()};i.src=src})}
-var AI=window.ASP_IMG||{},ready=Promise.all(Object.keys(AI).map(function(k){return img(k,AI[k])}));
-document.querySelectorAll('img[data-k]').forEach(function(t){var k=t.getAttribute('data-k');if(AI[k])t.src=AI[k]});
-var DES={'sw-kids':{cat:'Social Welfare',img:'kids',lay:'left',l1:'YOUR',big:'KINDNESS',l3:'CARRIES HOPE',sub:['Every gift reaches','a child in need.']},
- 'sw-food':{cat:'Social Welfare',img:'food',lay:'center',l1:'ONE BOX OF',big:'HOPE',sub:['Food support for families in need.']},
- 'rm-prayer':{cat:'Ramadan',img:'prayer',lay:'center',l1:'SHARE THE',big:'BLESSINGS',sub:['Ramadan Kareem from Aspire Bangladesh.']},
- 'rm-food':{cat:'Ramadan',img:'food',lay:'center',l1:'SHARE YOUR',big:'IFTAR',sub:['Ramadan food packs for families in need.']}};
+var IMG={},LD={},AI=window.ASP_IMG||{};
+// a card photo is loaded only when someone uses the form
+function need(t){var k=(DES[t]||DES.ramadan).img;return LD[k]||(LD[k]=new Promise(function(r){var i=new Image();i.onload=function(){IMG[k]=i;r()};i.onerror=function(){LD[k]=null;r()};i.src=AI[k]}))}
+['focusin','change'].forEach(function(ev){document.addEventListener(ev,function(e){var f=e.target.form;if(f&&f.classList.contains('x-don-f')&&!f.classList.contains('x-prop-f')){var r=f.querySelector('input[name=t]:checked');if(r)need(r.value)}})});
+var QR=['11111110011010011001101111111','10000010011010000110101000001','10111010111100101000101011101','10111010111100000100001011101','10111010100011110111101011101','10000010110011111010001000001','11111110101010101010101111111','00000000100001011010100000000','10111110000000110110001111100','11011001100010001111101110001','01000010101100010100110110000','01111000110010111010011001010','00110010100000011100000001100','11100000110101101011111110001','00110011110111111110000011100','01011000010001010000100010010','01101110000100110101000101100','11100000111000001111111110101','10111011011010010100110100100','10001100000100101001111010010','10110110010000000100111110111','00000000111111101110100011111','11111110001101111001101011100','10000010110101001001100010001','10111010110010100110111110110','10111010100101001110100101111','10111010101110110101111111110','10000010011111111000110111010','11111110111010110101000010100'];
+var DES={ramadan:{cat:'Ramadan',img:'iftar2',dark:1,q:'The month in which the Quran was sent down.',r:'Quran 2:185'},
+ dua:{cat:'Dua',img:'p_dua',dark:1,q:'Call upon Me, I will answer you.',r:'Quran 40:60'},
+ sabr:{cat:'Sabr',img:'p_sabr',dark:1,q:'Surely with hardship comes ease.',r:'Quran 94:6'},
+ tawakkul:{cat:'Tawakkul',img:'p_tawak',dark:0,q:'Whoever relies on Allah, He is enough for them.',r:'Quran 65:3'}};
+var PJ='"Plus Jakarta Sans","Hind Siliguri",sans-serif';
 function code(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',t=new Date(),r='';for(var i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];
  return 'ASP-DN-'+String(t.getFullYear()).slice(2)+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2)+'-'+r}
-function fit(t,max,size,w,fam,min){var s=size;do{X.font=w+' '+s+'px '+fam;if(X.measureText(t).width<=max)break;s-=2}while(s>(min||24));return s}
+function fit(t,max,size,w,min){var s=size;do{X.font=w+' '+s+'px '+PJ;if(X.measureText(t).width<=max)break;s-=2}while(s>(min||24));return s}
 function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
-function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
-function off(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
-function spaced(t,x,y,sp){for(var i=0;i<t.length;i++){X.fillText(t[i],x,y);x+=X.measureText(t[i]).width+sp}return x}
-function spacedW(t,sp){var w=0;for(var i=0;i<t.length;i++)w+=X.measureText(t[i]).width+sp;return w-sp}
-function squiggle(x,y,w){X.strokeStyle=OR;X.lineWidth=5;X.lineCap='round';X.beginPath();X.moveTo(x,y);
- for(var i=1;i<=24;i++){var px=x+w*i/24;X.lineTo(px,y+Math.sin(i*1.1)*4+(i/24)*-6)}X.stroke();
- X.lineWidth=3;X.beginPath();X.moveTo(x+w*.08,y+14);X.quadraticCurveTo(x+w*.5,y+6,x+w*.92,y+12);X.stroke()}
-function crescent(cx,cy,r){X.save();var o=off(2*r+20,2*r+20),c=o.getContext('2d');c.fillStyle=OR;c.beginPath();c.arc(r+10,r+10,r,0,6.283);c.fill();
- c.globalCompositeOperation='destination-out';c.beginPath();c.arc(r+10+r*.42,r+10-r*.22,r*.86,0,6.283);c.fill();X.drawImage(o,cx-r-10,cy-r-10);X.restore()}
-function star(cx,cy,r){X.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.45:r;X.lineTo(cx+Math.cos(a)*rr2,cy+Math.sin(a)*rr2)}X.closePath();X.fill()}
-function lantern(x,top,len,s){X.strokeStyle=OR;X.fillStyle=OR;X.lineWidth=2;X.beginPath();X.moveTo(x,top);X.lineTo(x,top+len);X.stroke();var y=top+len;
- X.beginPath();X.moveTo(x-s*.35,y+s*.18);X.lineTo(x,y);X.lineTo(x+s*.35,y+s*.18);X.closePath();X.fill();
- X.lineWidth=3;rr(x-s*.42,y+s*.2,s*.84,s*1.1,s*.2);X.stroke();X.beginPath();X.moveTo(x,y+s*.2);X.lineTo(x,y+s*1.3);X.moveTo(x-s*.42,y+s*.75);X.lineTo(x+s*.42,y+s*.75);X.stroke();
- X.beginPath();X.moveTo(x-s*.3,y+s*1.3);X.lineTo(x,y+s*1.55);X.lineTo(x+s*.3,y+s*1.3);X.closePath();X.fill()}
-function grain(){var W=C.width,H=C.height,o=off(W,H),c=o.getContext('2d'),d=c.createImageData(W,H),p=d.data;
- for(var i=0;i<p.length;i+=4){var v=Math.random()<.5?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=Math.random()*16}c.putImageData(d,0,0);X.drawImage(o,0,0)}
-function draw(d,withLogo){
- var W=1080,H=1350,R=rnd(4242),i;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.textAlign='left';X.textBaseline='alphabetic';
- // plaster wall
- if(IMG.wall)X.drawImage(IMG.wall,0,0,W,H);else{X.fillStyle=BG;X.fillRect(0,0,W,H)}
- var De=DES[d.t]||DES['sw-kids'],ram=De.cat==='Ramadan',im=IMG[De.img];
- // photo
- if(im){X.save();X.shadowColor='rgba(0,0,0,.12)';X.shadowBlur=24;
-  if(De.img==='kids'){X.shadowBlur=0;X.globalCompositeOperation='multiply';var bw=640,bh=bw*im.height/im.width;X.drawImage(im,W-bw-12,886-bh,bw,bh)}
-  else if(De.img==='food'){X.shadowBlur=0;X.globalCompositeOperation='multiply';var fw=820,fh=fw*im.height/im.width;X.drawImage(im,(W-fw)/2,548,fw,fh)}
-  else{X.shadowBlur=0;X.globalCompositeOperation='multiply';var pw=1080,ph=pw*im.height/im.width;X.drawImage(im,0,918-ph,pw,ph)}
-  X.restore()}
- // name as wordmark (no logo)
- X.fillStyle=OR;X.font='400 64px '+TALL;X.fillText('ASPIRE',64,110);var aw=X.measureText('ASPIRE').width;
- X.fillStyle=INK;X.font='400 15px '+JP;var bw3=spacedW('BANGLADESH',2);spaced('BANGLADESH',64,136,2+(aw-bw3)/9);
- // category tag (top right; left of the lanterns on Ramadan cards)
- X.font='400 22px '+JP;var tg=De.cat.toUpperCase(),tw=spacedW(tg,3)+44,tr=ram?866:W-64;
- rr(tr-tw,66,tw,46,23);X.strokeStyle=OR;X.lineWidth=2;X.stroke();X.fillStyle=OR;spaced(tg,tr-tw+22,97,3);
- // headline: tall type
- var hx=64;
- if(De.lay==='left'){var hy=268;X.fillStyle=INK;X.font='400 96px '+TALL;X.fillText(De.l1,hx,hy);
-  X.fillStyle=OR;X.font='400 196px '+TALL;X.fillText(De.big,hx-4,hy+176);
-  X.fillStyle=INK;X.font='400 96px '+TALL;X.fillText(De.l3,hx,hy+272);
-  X.fillStyle=MUTE;X.font='400 30px '+JP;X.fillText(De.sub[0],hx,hy+344);X.fillText(De.sub[1],hx,hy+384)}
- else{X.textAlign='center';var cy0=262;X.fillStyle=INK;X.font='400 100px '+TALL;X.fillText(De.l1,W/2,cy0);
-  X.fillStyle=OR;X.font='400 214px '+TALL;X.fillText(De.big,W/2,cy0+196);
-  X.fillStyle=MUTE;X.font='400 32px '+JP;X.fillText(De.sub[0],W/2,cy0+262);X.textAlign='left'}
- // voucher
- var vx=56,vy=900,vw=W-112,vh=360,py=vy+238;
- X.save();X.shadowColor='rgba(40,38,34,.22)';X.shadowBlur=34;X.shadowOffsetY=12;rr(vx,vy,vw,vh,26);X.fillStyle='#ffffff';X.fill();X.restore();
- X.save();X.beginPath();X.arc(vx,py,20,0,6.283);X.arc(vx+vw,py,20,0,6.283);X.clip();if(IMG.wall)X.drawImage(IMG.wall,0,0,W,H);else{X.fillStyle=BG;X.fillRect(0,0,W,H)}X.restore();
- X.strokeStyle='rgba(32,33,33,.28)';X.lineWidth=2;X.setLineDash([3,10]);X.lineCap='round';X.beginPath();X.moveTo(vx+36,py);X.lineTo(vx+vw-36,py);X.moveTo(vx+vw-262,vy+34);X.lineTo(vx+vw-262,py-30);X.stroke();X.setLineDash([]);
- X.fillStyle=OR;X.fillRect(vx+44,vy+42,6,150);
- X.fillStyle=MUTE;X.font='400 21px '+JP;spaced('WITH GRATITUDE TO',vx+72,vy+70,3);
- var ns=fit(d.n,vw-400,94,'400',TALL,46);X.fillStyle=INK;X.font='400 '+ns+'px '+TALL;X.fillText(d.n,vx+70,vy+84+ns*.82);
- X.fillStyle=MUTE;X.font='400 26px '+JP;X.fillText('for supporting Community Development',vx+72,vy+206);
- var ax=vx+vw-131;X.textAlign='center';X.fillStyle=OR;X.font='400 26px '+JP;spaced('BDT',ax-spacedW('BDT',4)/2,vy+84,4);X.textAlign='center';X.font='400 150px '+TALL;X.fillText('xxx',ax,vy+196);X.textAlign='left';
- var cols=[['CARD',De.cat],['SENT WITH',d.m],['DATE',d.d],['CARD NO.',d.k]],cw=[200,180,220,0],cx=vx+72;
- for(i=0;i<4;i++){X.fillStyle=MUTE;X.font='400 17px '+JP;spaced(cols[i][0],cx,py+46,2);X.fillStyle=INK;X.font='700 25px '+NUM;X.fillText(cols[i][1],cx,py+84);cx+=cw[i]}
- // footer
- X.fillStyle=OR;X.fillRect(W/2-240,H-44,480,5);X.textAlign='center';X.fillStyle=MUTE;X.font='400 19px '+JP;X.fillText('aspirebangladesh.com',W/2,H-60+0);X.textAlign='left';
- grain();
+function ls(v){if('letterSpacing' in X)X.letterSpacing=v+'px'}
+function draw(d){
+ var W=1080,H=1350,De=DES[d.t]||DES.ramadan,K=De.dark,im=IMG[De.img],S=C.width/W,i,g;
+ var INK=K?'#ffffff':'#15161a',MUTE=K?'#aba3a8':'#676b75',RED=K?'#ff5263':'#c8102e',HAIR=K?'rgba(255,255,255,.2)':'rgba(20,22,26,.16)';
+ X.setTransform(S,0,0,S,0,0);X.globalAlpha=1;X.shadowBlur=0;X.textAlign='left';X.textBaseline='alphabetic';ls(0);
+ X.fillStyle=K?'#080608':'#fbfbfc';X.fillRect(0,0,W,H);if(im){X.imageSmoothingQuality='high';X.drawImage(im,0,0,W,H)}
+ // keep the picture inside the card
+ X.save();X.beginPath();X.rect(0,0,W,H);(function(x,y,w,h,r){X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()})(40,40,W-80,H-80,46);X.fillStyle=K?'#0a0508':'#fbfbfc';X.fill('evenodd');X.restore();
+ // soft light in the panel and a faint sheen across the card
+ X.save();g=X.createRadialGradient(W-60,H-40,0,W-60,H-40,620);g.addColorStop(0,K?'rgba(196,20,42,.26)':'rgba(200,16,46,.07)');g.addColorStop(1,'rgba(200,16,46,0)');rr(40,40,W-80,H-80,46);X.clip();X.fillStyle=g;X.fillRect(0,H-660,W,660);
+ g=X.createLinearGradient(40,40,620,760);g.addColorStop(0,K?'rgba(255,255,255,.045)':'rgba(255,255,255,0)');g.addColorStop(.34,K?'rgba(255,255,255,.016)':'rgba(255,255,255,0)');g.addColorStop(.35,'rgba(255,255,255,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
+ // eight point star lattice, barely there
+ X.save();rr(40,40,W-80,H-80,46);X.clip();g=X.createLinearGradient(0,930,0,H);g.addColorStop(0,K?'rgba(255,120,130,0)':'rgba(200,16,46,0)');g.addColorStop(1,K?'rgba(255,120,130,.17)':'rgba(200,16,46,.13)');X.strokeStyle=g;X.lineWidth=1;
+ X.beginPath();for(var py=940;py<H+80;py+=92)for(var px=34;px<W+80;px+=92)for(i=0;i<8;i++){var u=i*Math.PI/4+Math.PI/8,q=46;if(i<2){for(var v=0;v<=4;v++){var w0=i*Math.PI/4+v*Math.PI/2;X[v?'lineTo':'moveTo'](px+q*Math.cos(w0),py+q*Math.sin(w0))}}}X.stroke();X.restore();
+ // glowing outline
+ g=X.createLinearGradient(40,40,W-40,H-40);[[0,K?'#ff8f99':'#e8364f'],[.28,K?'#ff2e45':'#c8102e'],[.5,K?'#7d0a1c':'#f0a3ad'],[.74,K?'#ff2e45':'#c8102e'],[1,K?'#ff9aa3':'#e8364f']].forEach(function(s){g.addColorStop(s[0],s[1])});
+ X.strokeStyle=g;[[K?44:30,K?.95:.42,3],[K?18:12,K?.95:.4,3],[0,0,3]].forEach(function(q){X.save();rr(40,40,W-80,H-80,46);X.shadowColor='rgba('+(K?'255,40,64,':'200,16,46,')+q[1]+')';X.shadowBlur=q[0]*S;X.lineWidth=q[2];X.stroke();X.restore()});
+ X.save();rr(52,52,W-104,H-104,36);X.strokeStyle=K?'rgba(255,82,99,.26)':'rgba(200,16,46,.2)';X.lineWidth=1;X.stroke();X.restore();
+ // top line
+ X.fillStyle=INK;X.font='700 25px '+PJ;X.fillText('Aspire Bangladesh donation card',96,122);
+ X.fillStyle=RED;X.font='600 25px '+PJ;X.textAlign='right';X.fillText(De.cat,W-96,122);
+ // the donor
+ X.textAlign='left';ls(0);X.fillStyle=MUTE;X.font='500 27px '+PJ;X.fillText('Thank you for giving,',96,984);X.fillStyle=INK;X.font='600 30px '+PJ;X.fillText(De.q,96,916);X.fillStyle=MUTE;X.font='500 21px '+PJ;X.textAlign='right';X.fillText(De.r,W-96,916);X.textAlign='left';
+ ls(-2.4);var ns=fit(d.n,W-196,88,'800',26);g=X.createLinearGradient(0,1005,0,1083);g.addColorStop(0,INK);g.addColorStop(1,K?'#e3d6d8':'#33353c');X.fillStyle=g;X.fillText(d.n,92,1003+ns*.74+4);ls(0);
+ // details, and a code that opens the donation page
+ X.fillStyle=HAIR;X.fillRect(96,1100,W-192,1.5);
+ function F(a,b,x,y,red){X.fillStyle=MUTE;X.font='500 20px '+PJ;X.fillText(a,x,y);X.fillStyle=red?RED:INK;X.font='700 25px '+PJ;X.fillText(b,x,y+33)}
+ F('Amount','BDT xxx',96,1142,1);F('Sent with',d.m,316,1142);F('Date',d.d,516,1142);F('Card no.',d.k,96,1214);
+ X.fillStyle=MUTE;X.font='500 20px '+PJ;X.fillText('Give at',516,1214);X.fillStyle=INK;X.font='700 25px '+PJ;X.fillText('aspirebangladesh.com',516,1247);
+ var n=QR.length,z=112,m=z/n,qx=W-96-z-12,qy=1134;X.save();rr(qx-12,qy-12,z+24,z+24,14);X.fillStyle='#fff';if(!K){X.shadowColor='rgba(200,16,46,.22)';X.shadowBlur=16*S}X.fill();X.restore();
+ X.fillStyle='#17070b';for(i=0;i<n;i++)for(var j=0;j<n;j++)if(QR[i][j]=='1')X.fillRect(qx+j*m,qy+i*m,m+.12,m+.12);
 }
 function render(d){draw(d,true);try{C.toDataURL()}catch(e){draw(d,false)}}
 function blob(cb){try{C.toBlob(function(b){cb(b)},'image/png')}catch(e){draw(cur,false);C.toBlob(function(b){cb(b)},'image/png')}}
@@ -4342,11 +4317,11 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!
  if(msg){er.textContent=msg;er.hidden=false;return}er.hidden=true;
  var t=new Date(),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],v=function(nm,df){return (f.querySelector('input[name='+nm+']:checked')||{}).value||df};
  f.x.value=x;var mm=v('m','bKash');if(window.ASP_SEND&&ASP_SEND.last!==x)ASP_SEND('Donation: '+mm+' TrxID '+x,n,'Name: '+n+'\nSent with: '+mm+'\nTransaction ID: '+x+'\n\nPlease match this TrxID with the payment before thanking the donor.').then(function(){ASP_SEND.last=x},function(){});
- cur={n:n,t:v('t','sw-kids'),m:mm,d:t.getDate()+' '+M[t.getMonth()]+' '+t.getFullYear(),k:code()};
+ cur={n:n,t:v('t','ramadan'),m:mm,d:t.getDate()+' '+M[t.getMonth()]+' '+t.getFullYear(),k:code()};
  var go=function(){render(cur);var sh=D.querySelector('[data-a=sh]');try{sh.hidden=!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))}catch(x){sh.hidden=true}
   if(D.showModal)D.showModal();else D.setAttribute('open','')};
- var fl=document.fonts&&document.fonts.load?[document.fonts.load('400 60px "Bernound Rough"'),document.fonts.load('400 30px "Jpal 10"'),document.fonts.load('700 40px "Hanken Grotesk"')]:[];
- Promise.all(fl.concat([ready])).then(go,go);
+ var fl=document.fonts&&document.fonts.load?['500','600','700','800'].map(function(w){return document.fonts.load(w+' 30px "Plus Jakarta Sans"')}).concat([document.fonts.load('600 30px "Hind Siliguri"',n)]):[];
+ Promise.all(fl.concat([need(cur.t)])).then(go,go);
 });
 })();
 </script><script>
